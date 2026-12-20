@@ -1,234 +1,126 @@
 'use client';
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { FaInstagram, FaFacebook } from 'react-icons/fa';
-import {
-  EnvelopeIcon,
-  PhoneIcon,
-  ClockIcon,
-} from '@heroicons/react/24/outline';
-import { motion } from 'framer-motion';
+import { FaInstagram, FaFacebookF, FaWhatsapp } from 'react-icons/fa';
+import { IconMail, IconPhone, IconHeart } from '@/components/icons/ZiyaIcons';
 
-const categories = [
-  { label: 'Dresses', href: '/products?category=dresses' },
-  { label: 'Accessories', href: '/products?category=accessories' },
-  { label: 'Stationery', href: '/products?category=stationery' },
-];
-
-const support = [
-  { label: 'FAQ', href: '/faq' },
-  { label: 'Shipping Policy', href: '/shipping' },
-  { label: 'Track Order', href: '/track-order' },
-  { label: 'Contact Us', href: '/contact' },
-  { label: 'About', href: '/about' },
+const columns = [
+  {
+    title: 'Shop',
+    links: [
+      { label: 'New In', href: '/products?new=true' },
+      { label: 'Dresses', href: '/products?category=dresses' },
+      { label: 'Accessories', href: '/products?category=accessories' },
+      { label: 'Stationery', href: '/products?category=stationery' },
+    ],
+  },
+  {
+    title: 'About',
+    links: [
+      { label: 'Our Story', href: '/about' },
+      { label: 'FAQ', href: '/faq' },
+      { label: 'Track Order', href: '/track-order' },
+      { label: 'Contact Us', href: '/contact' },
+    ],
+  },
+  {
+    title: 'Support',
+    links: [
+      { label: 'Shipping Policy', href: '/shipping' },
+      { label: 'My Orders', href: '/orders' },
+      { label: 'My Account', href: '/profile' },
+      { label: 'Favourites', href: '/profile?tab=favourites' },
+    ],
+  },
 ];
 
 const socials = [
-  { icon: FaInstagram, label: 'Instagram', href: 'https://www.instagram.com/ziya.thefashioncloset?igsh=MThoZjZtMzFyOHhtYg==', color: 'hover:text-pink-400', hoverBg: 'hover:bg-pink-400/15' },
-  { icon: FaFacebook, label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61590776248533', color: 'hover:text-blue-400', hoverBg: 'hover:bg-blue-400/15' },
-];
-
-const contactItems = [
-  {
-    icon: EnvelopeIcon,
-    href: 'mailto:ziyasupport@gmail.com',
-    label: 'ziyasupport@gmail.com',
-    hoverColor: 'group-hover:text-rose-400',
-    iconBg: 'bg-rose-400/10',
-    iconColor: 'text-rose-400',
-    rotate: true,
-  },
-  {
-    icon: PhoneIcon,
-    href: 'tel:+919003828556',
-    label: '+91 90038 28556',
-    hoverColor: 'group-hover:text-emerald-400',
-    iconBg: 'bg-emerald-400/10',
-    iconColor: 'text-emerald-400',
-    bounce: true,
-  },
+  { icon: FaInstagram, label: 'Instagram', href: 'https://www.instagram.com/ziya.thefashioncloset' },
+  { icon: FaFacebookF, label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61590776248533' },
+  { icon: FaWhatsapp, label: 'WhatsApp', href: 'https://wa.me/919003828556' },
 ];
 
 export default function Footer() {
   const pathname = usePathname();
-
   if (pathname.startsWith('/admin')) return null;
 
   return (
-    <>
-      <footer className="bg-[#1a1a2e] text-gray-300">
-        {/* Main footer */}
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-12">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-
-            {/* Brand */}
-            <motion.div
-              className="col-span-2 lg:col-span-1"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.5 }}
-            >
-              <motion.div whileHover={{ scale: 1.04 }} transition={{ type: 'spring', stiffness: 400 }}>
-                <Link href="/">
-                  <Image
-                    src="/ziya-logo.png"
-                    alt="Ziya — the Fashion Closet"
-                    width={130}
-                    height={48}
-                    className="h-12 w-auto object-contain brightness-0 invert opacity-80 hover:opacity-100 transition-opacity"
-                  />
-                </Link>
-              </motion.div>
-              <p className="mt-3 text-sm leading-relaxed text-gray-400">
-                Korean-inspired fashion, accessories & stationery. Bringing the elegance of Seoul to your doorstep.
-              </p>
-              {/* Animated social icons */}
-              <div className="flex space-x-2 mt-5">
-                {socials.map(({ icon: Icon, label, href, color, hoverBg }, i) => (
-                  <motion.a
-                    key={label}
+    <footer className="bg-berry text-white">
+      <div className="mx-auto max-w-6xl px-6 pt-12 pb-24 sm:px-8 lg:pb-6">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.4fr_1fr_1fr_1fr_1.4fr]">
+          <div className="col-span-2 md:col-span-1">
+            <Link href="/" className="font-serif text-[2.1rem] font-semibold leading-none" aria-label="ZiyaKart home">
+              ZiyaKart
+            </Link>
+            <p className="mt-2 text-sm text-white/80">Fashion • Lifestyle • More</p>
+            <ul className="mt-5 flex gap-3">
+              {socials.map(({ icon: Icon, label, href }) => (
+                <li key={label}>
+                  <a
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={label}
-                    className={`w-9 h-9 rounded-xl bg-white/5 flex items-center justify-center text-gray-400 ${color} ${hoverBg} transition-colors duration-200`}
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.08, duration: 0.4 }}
-                    whileHover={{ scale: 1.18, y: -3 }}
-                    whileTap={{ scale: 0.9 }}
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-white/40 text-white/90 transition-[background-color,color,transform] duration-200 hover:-translate-y-0.5 hover:bg-white hover:text-berry"
                   >
-                    <Icon className="text-lg" />
-                  </motion.a>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Shop */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-            >
-              <h4 className="text-white font-semibold mb-4 tracking-wide">Shop</h4>
-              <ul className="space-y-2">
-                {[...categories, { label: 'New Arrivals', href: '/products?new=true' }, { label: 'Trending Now', href: '/products?trending=true' }].map((cat, i) => (
-                  <motion.li
-                    key={cat.href}
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.1 + i * 0.06 }}
-                  >
-                    <Link href={cat.href} className="group flex items-center gap-1.5 text-sm text-gray-400 hover:text-rose-400 transition-colors">
-                      <motion.span
-                        className="w-0 group-hover:w-3 h-px bg-rose-400 rounded-full transition-all duration-300 overflow-hidden"
-                      />
-                      {cat.label}
-                    </Link>
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.div>
-
-            {/* Support */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.5, delay: 0.18 }}
-            >
-              <h4 className="text-white font-semibold mb-4 tracking-wide">Support</h4>
-              <ul className="space-y-2">
-                {support.map((item, i) => (
-                  <motion.li
-                    key={item.href}
-                    initial={{ opacity: 0, x: -10 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: 0.18 + i * 0.06 }}
-                  >
-                    <Link href={item.href} className="group flex items-center gap-1.5 text-sm text-gray-400 hover:text-rose-400 transition-colors">
-                      <motion.span className="w-0 group-hover:w-3 h-px bg-rose-400 rounded-full transition-all duration-300 overflow-hidden" />
-                      {item.label}
-                    </Link>
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.div>
-
-            {/* Contact */}
-            <motion.div
-              className="col-span-2 lg:col-span-1"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.5, delay: 0.25 }}
-            >
-              <h4 className="text-white font-semibold mb-4 tracking-wide">Contact</h4>
-              <div className="space-y-3">
-                {contactItems.map(({ icon: Icon, href, label, hoverColor, iconBg, iconColor, rotate, bounce }) => (
-                  <motion.a
-                    key={href}
-                    href={href}
-                    className="flex items-center gap-2.5 group"
-                    whileHover={{ x: 3 }}
-                    transition={{ type: 'spring', stiffness: 400, damping: 20 }}
-                  >
-                    <motion.span
-                      className={`flex items-center justify-center w-8 h-8 rounded-full ${iconBg} ${iconColor} text-sm shrink-0`}
-                      whileHover={
-                        rotate
-                          ? { rotate: [0, -15, 15, -8, 0] }
-                          : bounce
-                            ? { y: [0, -4, 0, -2, 0] }
-                            : { scale: 1.15 }
-                      }
-                      transition={{ duration: 0.5 }}
-                    >
-                      <Icon className="w-4 h-4" />
-                    </motion.span>
-                    <span className={`text-sm text-gray-300 ${hoverColor} transition-colors break-all`}>{label}</span>
-                  </motion.a>
-                ))}
-                <div className="flex items-start gap-2.5">
-                  <motion.span
-                    className="flex items-center justify-center w-8 h-8 rounded-full bg-violet-400/10 text-violet-400 shrink-0 mt-0.5"
-                    whileHover={{ rotate: [0, -10, 10, 0], scale: 1.1 }}
-                    transition={{ duration: 0.5 }}
-                  >
-                    <ClockIcon className="w-4 h-4" />
-                  </motion.span>
-                  <div>
-                    <p className="text-sm text-gray-300">Mon – Sat, 10am – 7pm IST</p>
-                    <p className="text-xs font-semibold text-rose-400 mt-1 tracking-wide uppercase">Sunday Holiday</p>
-                    <p className="text-xs text-gray-500 mt-1 leading-relaxed italic">(Queries after working hours will be addressed the next working day.)</p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
+                    <Icon className="h-4 w-4" />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Bottom bar */}
-          <motion.div
-            className="border-t border-gray-800 mt-10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            <p className="text-sm text-gray-500">© 2026 Ziya — the Fashion Closet. All rights reserved. Made with ♥ for Korean fashion lovers.</p>
-            <div className="flex gap-4">
-              <Link href="/privacy" className="text-xs text-gray-500 hover:text-rose-400 transition-colors">Privacy Policy</Link>
-              <Link href="/terms" className="text-xs text-gray-500 hover:text-rose-400 transition-colors">Terms of Service</Link>
-            </div>
-          </motion.div>
+          {columns.map((col) => (
+            <nav key={col.title} aria-label={col.title}>
+              <h2 className="text-sm font-semibold">{col.title}</h2>
+              <ul className="mt-3 space-y-2">
+                {col.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="text-sm text-white/80 transition hover:text-white hover:underline underline-offset-4">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+
+          <div className="col-span-2 md:col-span-1">
+            <h2 className="text-sm font-semibold">Contact Us</h2>
+            <ul className="mt-3 space-y-3 text-sm text-white/85">
+              <li>
+                <a href="mailto:ziyasupport@gmail.com" className="group flex items-center gap-2.5 hover:text-white">
+                  <IconMail className="h-5 w-5 shrink-0" /> ziyasupport@gmail.com
+                </a>
+              </li>
+              <li>
+                <a href="tel:+919003828556" className="group flex items-center gap-2.5 hover:text-white">
+                  <IconPhone className="h-5 w-5 shrink-0" /> +91 90038 28556
+                </a>
+              </li>
+              <li className="pl-[1.875rem] text-xs text-white/70">
+                Mon – Sat, 10 AM – 7 PM
+                <br />
+                Queries after hours are answered the next working day.
+              </li>
+            </ul>
+          </div>
         </div>
-      </footer>
-    </>
+
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-white/20 pt-5 text-xs text-white/75 sm:flex-row">
+          <p>© {new Date().getFullYear()} ZiyaKart. All rights reserved.</p>
+          <p className="text-center leading-relaxed">
+            Developed by{' '}
+            <a href="https://myloginn.com" target="_blank" rel="noopener" className="font-semibold text-white underline-offset-4 hover:underline">
+              MyLoginn Tech
+            </a>
+            , a software development company.
+          </p>
+          <p className="group flex items-center gap-1.5">
+            A little more lovely. <IconHeart className="h-4 w-4" />
+          </p>
+        </div>
+      </div>
+    </footer>
   );
 }

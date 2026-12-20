@@ -47,7 +47,6 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
   const toggle = useCallback((item: WishlistItem) => {
     if (!user) {
       toast.error('Please sign in to save favourites', {
-        icon: '🔒',
         duration: 3000,
       });
       setTimeout(() => { window.location.href = '/auth/login'; }, 800);

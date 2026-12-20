@@ -3,8 +3,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
 import { useAuth } from '@/context/AuthContext';
-import { TrashIcon, MinusIcon, PlusIcon, TagIcon, ArrowRightIcon, ArrowLeftIcon, ShoppingBagIcon } from '@heroicons/react/24/outline';
-import { XCircleIcon } from '@heroicons/react/24/solid';
+import { IconTrash, IconMinus, IconPlus, IconTag, IconArrowRight, IconArrowLeft, IconBag } from '@/components/icons/ZiyaIcons';
 import toast from 'react-hot-toast';
 import { motion, AnimatePresence } from 'framer-motion';
 import ConfirmDialog from '@/components/ConfirmDialog';
@@ -53,10 +52,10 @@ export default function CartPage() {
       let discountAmount = 0;
       if (data.type === 'percent') {
         discountAmount = Math.round(subtotal * (data.value / 100));
-        toast.success(`${data.value}% discount applied! 🎉`);
+        toast.success(`${data.value}% discount applied`);
       } else if (data.type === 'shipping') {
         discountAmount = shippingCost;
-        toast.success('Free shipping applied! 🚚');
+        toast.success('Free shipping applied');
       }
 
       setDiscount(discountAmount);
@@ -82,19 +81,21 @@ export default function CartPage() {
       >
         <div className="text-center">
           <motion.div
-            className="text-6xl mb-4"
-            initial={{ scale: 0.5, opacity: 0 }}
+            className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-rose-50"
+            initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: [0.34, 1.56, 0.64, 1] }}
-          >🛍️</motion.div>
-          <h2 className="text-2xl font-bold text-gray-800 mb-2">Your cart is empty</h2>
-          <p className="text-gray-500 mb-6">Looks like you haven&apos;t added anything yet.</p>
+            transition={{ type: 'spring', duration: 0.5, bounce: 0.25, delay: 0.1 }}
+          >
+            <IconBag className="h-9 w-9 text-rose-500" />
+          </motion.div>
+          <h2 className="mb-2 font-serif text-3xl text-ink">Your cart is empty</h2>
+          <p className="mb-6 text-ink/60">Find something lovely and it will wait for you here.</p>
           <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
             <Link
               href="/products"
-              className="inline-flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-rose-400 to-pink-500 text-white font-semibold rounded-full shadow-md shadow-rose-200 hover:shadow-rose-300 transition-shadow"
+              className="group inline-flex items-center gap-2 rounded-full bg-rose-500 px-8 py-3 font-semibold text-white shadow-md shadow-rose-500/25 transition-colors hover:bg-rose-600"
             >
-              <ShoppingBagIcon className="w-4 h-4" />
+              <IconBag className="w-4 h-4" />
               Start Shopping
             </Link>
           </motion.div>
@@ -106,29 +107,34 @@ export default function CartPage() {
   return (
     <>
     <motion.div
-      className="w-full max-w-screen-2xl mx-auto px-4 sm:px-6 md:px-8 lg:px-10 xl:px-14 py-8"
+      className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-8"
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="flex items-center justify-between mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 font-serif">Your Cart</h1>
+        <div>
+          <h1 className="font-serif text-4xl font-semibold text-ink">Your Cart</h1>
+          <p className="mt-1 text-sm text-ink/60">
+            You have {items.reduce((s, i) => s + i.quantity, 0)} {items.reduce((s, i) => s + i.quantity, 0) === 1 ? 'item' : 'items'} in your cart
+          </p>
+        </div>
 
         <motion.button
           onClick={() => setShowClearDialog(true)}
-          className="text-sm text-red-400 hover:text-red-500 font-medium transition-colors flex items-center gap-1.5"
+          className="group flex items-center gap-1.5 text-sm font-medium text-ink/50 transition-colors hover:text-red-600"
           whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.94 }}
         >
-          <XCircleIcon className="w-4 h-4" />
+          <IconTrash className="w-4 h-4" />
           Clear all
         </motion.button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1fr_360px]">
         {/* Cart items */}
         <motion.div
-          className="md:col-span-2 space-y-4"
+          className="space-y-4"
           initial="hidden"
           animate="show"
           variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } } }}
@@ -140,55 +146,55 @@ export default function CartPage() {
                 variants={{ hidden: { opacity: 0, x: -20 }, show: { opacity: 1, x: 0, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } } }}
                 exit={{ opacity: 0, x: -30, height: 0, marginBottom: 0, transition: { duration: 0.3 } }}
                 layout
-                className="flex gap-4 bg-white rounded-2xl p-4 border border-gray-100 shadow-sm hover:shadow-md transition-shadow"
+                className="flex gap-4 rounded-2xl border border-rose-100 bg-white p-4 shadow-[0_6px_24px_-18px_rgba(132,32,71,0.45)]"
               >
                 <Link href={`/products/${item.productId}`}>
                   <img
                     src={item.image}
                     alt={item.name}
-                    className="w-24 h-28 sm:w-28 sm:h-32 object-cover rounded-xl"
+                    className="h-28 w-24 rounded-xl bg-rose-50 object-cover sm:h-32 sm:w-28"
                   />
                 </Link>
                 <div className="flex-1 min-w-0">
                   <div className="flex justify-between items-start gap-2">
-                    <Link href={`/products/${item.productId}`} className="text-sm sm:text-base font-semibold text-gray-800 hover:text-rose-400 line-clamp-2 transition-colors">
+                    <Link href={`/products/${item.productId}`} className="line-clamp-2 text-sm font-semibold text-ink transition-colors hover:text-rose-600 sm:text-base">
                       {item.name}
                     </Link>
                     {/* Remove button */}
                     <motion.button
                       onClick={() => setRemoveTarget({ productId: item.productId, size: item.size })}
-                      className="shrink-0 p-1.5 text-gray-300 hover:text-red-400 hover:bg-red-50 rounded-lg transition-colors"
+                      className="group shrink-0 rounded-lg p-1.5 text-ink/30 transition-colors hover:bg-red-50 hover:text-red-500"
                       whileHover={{ scale: 1.15, rotate: 8 }}
                       whileTap={{ scale: 0.85 }}
                       title="Remove item"
                     >
-                      <TrashIcon className="w-4 h-4" />
+                      <IconTrash className="w-4 h-4" />
                     </motion.button>
                   </div>
 
                   <div className="flex flex-wrap gap-2 mt-1 mb-3">
                     {item.size && (
-                      <span className="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">Size: {item.size}</span>
+                      <span className="rounded-full bg-rose-50 px-2 py-0.5 text-xs text-ink/60">Size: {item.size}</span>
                     )}
                     {item.color && (
-                      <span className="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">{item.color}</span>
+                      <span className="rounded-full bg-rose-50 px-2 py-0.5 text-xs text-ink/60">Color: {item.color}</span>
                     )}
                   </div>
 
                   <div className="flex items-center justify-between">
                     {/* Quantity controls */}
-                    <div className="flex items-center bg-gray-50 border border-gray-200 rounded-full overflow-hidden">
+                    <div className="flex items-center overflow-hidden rounded-full border border-rose-200 bg-white">
                       <motion.button
                         onClick={() => updateQuantity(item.productId, item.quantity - 1, item.size)}
-                        className="p-2 hover:bg-rose-50 text-gray-500 hover:text-rose-500 transition-colors"
+                        className="p-2 hover:bg-rose-50 text-ink/55 hover:text-rose-500 transition-colors"
                         whileHover={{ scale: 1.1 }}
                         whileTap={{ scale: 0.85 }}
                       >
-                        <MinusIcon className="w-3.5 h-3.5" />
+                        <IconMinus className="w-3.5 h-3.5" />
                       </motion.button>
                       <motion.span
                         key={item.quantity}
-                        className="px-3 text-sm font-bold text-gray-800 min-w-[32px] text-center"
+                        className="min-w-[32px] px-3 text-center text-sm font-bold text-ink"
                         initial={{ scale: 0.8, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
                         transition={{ type: 'spring', stiffness: 500, damping: 22 }}
@@ -198,15 +204,15 @@ export default function CartPage() {
                       <motion.button
                         onClick={() => updateQuantity(item.productId, item.quantity + 1, item.size)}
                         disabled={item.quantity >= item.stock}
-                        className="p-2 hover:bg-rose-50 text-gray-500 hover:text-rose-500 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                        className="p-2 hover:bg-rose-50 text-ink/55 hover:text-rose-500 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                         whileHover={item.quantity < item.stock ? { scale: 1.1 } : {}}
                         whileTap={item.quantity < item.stock ? { scale: 0.85 } : {}}
                       >
-                        <PlusIcon className="w-3.5 h-3.5" />
+                        <IconPlus className="w-3.5 h-3.5" />
                       </motion.button>
                     </div>
                     <motion.span
-                      className="font-bold text-gray-900 text-base"
+                      className="text-base font-bold text-rose-800"
                       key={item.price * item.quantity}
                       initial={{ scale: 0.9, opacity: 0.7 }}
                       animate={{ scale: 1, opacity: 1 }}
@@ -229,9 +235,9 @@ export default function CartPage() {
           transition={{ duration: 0.45, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
         >
           {/* Promo */}
-          <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
-            <h3 className="font-semibold text-gray-800 mb-3 flex items-center gap-2">
-              <TagIcon className="w-4 h-4 text-rose-400" />
+          <div className="rounded-2xl border border-rose-100 bg-white p-5">
+            <h3 className="group mb-3 flex items-center gap-2 font-semibold text-ink">
+              <IconTag className="w-4 h-4 text-rose-400" />
               Promo Code
             </h3>
             <AnimatePresence mode="wait">
@@ -243,7 +249,7 @@ export default function CartPage() {
                   exit={{ opacity: 0, y: -6 }}
                   className="flex items-center justify-between bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5"
                 >
-                  <span className="text-sm font-semibold text-emerald-600">{appliedPromo} applied! 🎉</span>
+                  <span className="text-sm font-semibold text-emerald-600">{appliedPromo} applied</span>
                   <motion.button
                     onClick={removePromo}
                     className="text-xs text-red-400 hover:text-red-500 font-semibold transition-colors"
@@ -267,13 +273,14 @@ export default function CartPage() {
                     onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
                     onKeyDown={(e) => e.key === 'Enter' && applyPromo()}
                     placeholder="Enter code"
-                    className="flex-1 px-3 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-rose-300 focus:ring-2 focus:ring-rose-100 transition-all"
+                    aria-label="Promo code"
+                    className="flex-1 rounded-xl border border-rose-200 px-3 py-2.5 text-sm focus:border-rose-400 focus:outline-none focus:ring-2 focus:ring-rose-100"
                   />
                   <motion.button
                     onClick={applyPromo}
                     disabled={validating || !promoCode.trim()}
-                    className="relative px-4 py-2.5 bg-gradient-to-r from-rose-400 to-pink-500 text-white text-sm font-bold rounded-xl shadow-sm shadow-rose-200 disabled:opacity-60 overflow-hidden"
-                    whileHover={!validating ? { scale: 1.05, boxShadow: '0 4px 16px rgba(244,63,94,0.35)' } : {}}
+                    className="relative overflow-hidden rounded-xl bg-rose-500 px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-rose-600 disabled:opacity-60"
+                    whileHover={!validating ? { scale: 1.03 } : {}}
                     whileTap={!validating ? { scale: 0.95 } : {}}
                   >
                     {validating ? (
@@ -287,34 +294,34 @@ export default function CartPage() {
                 </motion.div>
               )}
             </AnimatePresence>
-            <p className="text-xs text-gray-400 mt-2">Have a newsletter coupon? Enter it here.</p>
+            <p className="text-xs text-ink/45 mt-2">Have a newsletter coupon? Enter it here.</p>
           </div>
 
           {/* Summary */}
-          <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
-            <h3 className="font-bold text-gray-900 mb-4 text-lg">Order Summary</h3>
+          <div className="rounded-2xl border border-rose-100 bg-white p-6 shadow-[0_10px_30px_-20px_rgba(132,32,71,0.45)] lg:sticky lg:top-28">
+            <h2 className="mb-4 font-serif text-2xl text-ink">Order Summary</h2>
             <div className="space-y-3 text-sm">
-              <div className="flex justify-between text-gray-600">
+              <div className="flex justify-between text-ink/70">
                 <span>Subtotal ({items.reduce((s, i) => s + i.quantity, 0)} items)</span>
                 <span>₹{subtotal.toLocaleString()}</span>
               </div>
               {gst > 0 && (
                 <>
-                  <div className="flex justify-between text-gray-500 text-xs">
+                  <div className="flex justify-between text-ink/55 text-xs">
                     <span>CGST</span>
                     <span>₹{cgst.toLocaleString()}</span>
                   </div>
-                  <div className="flex justify-between text-gray-500 text-xs">
+                  <div className="flex justify-between text-ink/55 text-xs">
                     <span>SGST</span>
                     <span>₹{sgst.toLocaleString()}</span>
                   </div>
-                  <div className="flex justify-between text-gray-600">
+                  <div className="flex justify-between text-ink/70">
                     <span>GST</span>
                     <span>₹{gst.toLocaleString()}</span>
                   </div>
                 </>
               )}
-              <div className="flex justify-between text-gray-600">
+              <div className="flex justify-between text-ink/70">
                 <span>Shipping</span>
                 <span className={shippingCost === 0 ? 'text-emerald-500 font-semibold' : ''}>
                   {shippingCost === 0 ? 'FREE' : `₹${shippingCost}`}
@@ -331,16 +338,16 @@ export default function CartPage() {
                 </motion.div>
               )}
               {subtotal < 999 && (
-                <p className="text-xs text-gray-400 bg-amber-50 border border-amber-100 rounded-lg p-2.5">
+                <p className="text-xs text-ink/45 bg-amber-50 border border-amber-100 rounded-lg p-2.5">
                   Add ₹{(999 - subtotal).toLocaleString()} more for free shipping!
                 </p>
               )}
-              <div className="border-t border-gray-100 pt-3 flex justify-between font-bold text-gray-900 text-base">
+              <div className="flex justify-between border-t border-rose-100 pt-3 text-base font-bold text-ink">
                 <span>Total</span>
                 <motion.span
                   key={finalTotal}
-                  initial={{ scale: 0.9, color: '#f43f5e' }}
-                  animate={{ scale: 1, color: '#111827' }}
+                  initial={{ scale: 0.92, color: '#d6386f' }}
+                  animate={{ scale: 1, color: '#231d3f' }}
                   transition={{ duration: 0.4 }}
                 >
                   ₹{finalTotal.toLocaleString()}
@@ -352,25 +359,10 @@ export default function CartPage() {
             <motion.div className="mt-5" whileHover={{ scale: 1.015 }} whileTap={{ scale: 0.975 }}>
               <Link
                 href={`/checkout?promo=${appliedPromo}&discount=${discount}`}
-                className="relative flex items-center justify-center gap-2 w-full py-4 rounded-2xl font-bold text-white text-sm overflow-hidden shadow-md shadow-rose-200 hover:shadow-rose-300 transition-shadow"
-                style={{ background: 'linear-gradient(135deg, #fb7185 0%, #f43f5e 50%, #e11d48 100%)' }}
+                className="group flex w-full items-center justify-center gap-2 rounded-full bg-rose-500 py-4 text-sm font-bold text-white shadow-md shadow-rose-500/25 transition-colors hover:bg-rose-600"
               >
-                {/* Shimmer */}
-                <motion.span
-                  className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
-                  initial={{ x: '-100%' }}
-                  animate={{ x: '200%' }}
-                  transition={{ duration: 1.8, repeat: Infinity, repeatDelay: 2.2, ease: 'easeInOut' }}
-                />
-                <span className="relative flex items-center gap-2">
-                  Proceed to Checkout
-                  <motion.span
-                    animate={{ x: [0, 4, 0] }}
-                    transition={{ duration: 1.2, repeat: Infinity, ease: 'easeInOut' }}
-                  >
-                    <ArrowRightIcon className="w-4 h-4" />
-                  </motion.span>
-                </span>
+                Proceed to Checkout
+                <IconArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
             </motion.div>
 
@@ -378,9 +370,9 @@ export default function CartPage() {
             <motion.div className="mt-3" whileHover={{ x: -2 }} transition={{ type: 'spring', stiffness: 400 }}>
               <Link
                 href="/products"
-                className="flex items-center justify-center gap-1.5 w-full py-2.5 text-sm text-gray-500 hover:text-rose-400 transition-colors font-medium"
+                className="group flex w-full items-center justify-center gap-1.5 py-2.5 text-sm font-medium text-ink/60 transition-colors hover:text-rose-600"
               >
-                <ArrowLeftIcon className="w-3.5 h-3.5" />
+                <IconArrowLeft className="w-3.5 h-3.5" />
                 Continue Shopping
               </Link>
             </motion.div>

@@ -4,6 +4,7 @@ import { useSearchParams, useRouter } from 'next/navigation';
 import axios from 'axios';
 import Link from 'next/link';
 import ProductCard from '@/components/ProductCard';
+import PageHero from '@/components/PageHero';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   AdjustmentsHorizontalIcon,
@@ -16,8 +17,9 @@ import {
   CheckIcon,
   Squares2X2Icon,
   ListBulletIcon,
-} from '@heroicons/react/24/outline';
-import { StarIcon as StarSolid } from '@heroicons/react/24/solid';
+} from '@/components/icons/hero';
+import { StarIcon as StarSolid } from '@/components/icons/hero-solid';
+import { IconBag, IconBow, IconNotebook, IconHanger, IconEarring, IconBracelet, IconChain, IconRing, IconTrend, IconTag, IconCheckCircle } from '@/components/icons/ZiyaIcons';
 
 /* ─── constants ─── */
 const LIMIT = 15;
@@ -39,19 +41,20 @@ interface Product {
 
 const CATEGORIES = ['All', 'Accessories', 'Stationery', 'Dresses'];
 
-const CATEGORY_CONFIG: Record<string, { emoji: string; gradient: string; activeGradient: string; activeText: string; glowColor: string }> = {
-  All:         { emoji: '🛍️', gradient: 'from-pink-50 to-rose-50',    activeGradient: 'from-pink-400 to-rose-500',   activeText: 'text-rose-600',  glowColor: 'shadow-rose-200'   },
-  Accessories: { emoji: '✨', gradient: 'from-amber-50 to-yellow-50', activeGradient: 'from-amber-400 to-orange-400', activeText: 'text-amber-700', glowColor: 'shadow-amber-200'  },
-  Stationery:  { emoji: '📝', gradient: 'from-sky-50 to-indigo-50',   activeGradient: 'from-sky-400 to-indigo-500',  activeText: 'text-sky-700',   glowColor: 'shadow-sky-200'    },
-  Dresses:     { emoji: '👗', gradient: 'from-pink-50 to-purple-50',  activeGradient: 'from-pink-400 to-purple-500', activeText: 'text-pink-700',  glowColor: 'shadow-pink-200'   },
+type IconC = React.ComponentType<{ className?: string }>;
+const CATEGORY_CONFIG: Record<string, { Icon: IconC }> = {
+  All:         { Icon: IconBag },
+  Accessories: { Icon: IconBow },
+  Stationery:  { Icon: IconNotebook },
+  Dresses:     { Icon: IconHanger },
 };
 
 const ACCESSORIES_SUBCATEGORIES = [
-  { key: 'Earring',                label: 'Earring',                emoji: '💎' },
-  { key: 'Bracelet',               label: 'Bracelet',               emoji: '📿' },
-  { key: 'Chain',                  label: 'Chain',                  emoji: '⛓️' },
-  { key: 'Hair Accessories',       label: 'Hair Accessories',       emoji: '🎀' },
-  { key: 'Anti Tarnish Jewellery', label: 'Anti Tarnish Jewellery', emoji: '💍' },
+  { key: 'Earring',                label: 'Earring',                Icon: IconEarring },
+  { key: 'Bracelet',               label: 'Bracelet',               Icon: IconBracelet },
+  { key: 'Chain',                  label: 'Chain',                  Icon: IconChain },
+  { key: 'Hair Accessories',       label: 'Hair Accessories',       Icon: IconBow },
+  { key: 'Anti Tarnish Jewellery', label: 'Anti Tarnish Jewellery', Icon: IconRing },
 ];
 
 const SORT_OPTIONS = [
@@ -61,11 +64,11 @@ const SORT_OPTIONS = [
   { label: 'Top Rated',         value: 'rating-desc'    },
   { label: 'Most Popular',      value: 'reviewCount-desc'},
 ];
-const CATEGORY_META: Record<string,{gradient:string;textColor:string;emoji:string;desc:string}> = {
-  All:         { gradient:'from-pink-100 via-rose-100 to-fuchsia-100',  textColor:'text-rose-700', emoji:'🛍️', desc:'Explore our curated Korean fashion collection' },
-  Dresses:     { gradient:'from-rose-100 via-pink-100 to-rose-200',     textColor:'text-rose-700', emoji:'👗', desc:'Elegant dresses for every occasion' },
-  Accessories: { gradient:'from-amber-50  via-pink-50  to-rose-100',    textColor:'text-rose-700', emoji:'✨', desc:'Complete your look with premium accessories' },
-  Stationery:  { gradient:'from-sky-50    via-blue-50   to-violet-100', textColor:'text-blue-800', emoji:'📝', desc:'Beautiful Korean stationery & lifestyle goods' },
+const CATEGORY_META: Record<string,{desc:string}> = {
+  All:         { desc:'Explore our curated Korean fashion collection' },
+  Dresses:     { desc:'Elegant dresses for every occasion' },
+  Accessories: { desc:'Complete your look with premium accessories' },
+  Stationery:  { desc:'Beautiful Korean stationery & lifestyle goods' },
 };
 
 /* ─── animation variants ─── */
@@ -276,8 +279,8 @@ function SidebarFilters({ activeCategory, filters, setFilters, onClearAll, onCat
                   onClick={() => { onCategoryChange(cat); setFilters(prev => ({ ...prev, subcategory: '' })); }}
                 >
                   <motion.div
-                    className={`relative flex items-center gap-3 px-3 py-2.5 rounded-xl overflow-hidden cursor-pointer transition-colors duration-200 ${
-                      isActive ? 'bg-gray-50' : 'hover:bg-gray-50/60'
+                    className={`group relative flex items-center gap-3 px-3 py-2.5 rounded-xl overflow-hidden cursor-pointer transition-colors duration-200 ${
+                      isActive ? 'bg-rose-50' : 'hover:bg-rose-50/60'
                     }`}
                     whileHover={{ x: 3 }}
                     whileTap={{ scale: 0.97 }}
@@ -288,7 +291,7 @@ function SidebarFilters({ activeCategory, filters, setFilters, onClearAll, onCat
                       {isActive && (
                         <motion.div
                           layoutId="cat-accent-bar"
-                          className={`absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-6 rounded-r-full bg-gradient-to-b ${cfg.activeGradient}`}
+                          className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-6 rounded-r-full bg-rose-500"
                           initial={{ scaleY: 0, opacity: 0 }}
                           animate={{ scaleY: 1, opacity: 1 }}
                           exit={{ scaleY: 0, opacity: 0 }}
@@ -297,22 +300,20 @@ function SidebarFilters({ activeCategory, filters, setFilters, onClearAll, onCat
                       )}
                     </AnimatePresence>
 
-                    {/* Emoji icon pill */}
+                    {/* Icon pill */}
                     <motion.div
-                      className={`w-8 h-8 rounded-xl flex items-center justify-center text-base flex-shrink-0 transition-all duration-200 ${
-                        isActive
-                          ? `bg-gradient-to-br ${cfg.activeGradient} shadow-sm ${cfg.glowColor}`
-                          : `bg-gradient-to-br ${cfg.gradient}`
+                      className={`w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0 transition-colors duration-200 ${
+                        isActive ? 'bg-rose-500 text-white shadow-sm shadow-rose-200' : 'bg-rose-50 text-rose-600'
                       }`}
                       animate={isActive ? { scale: [1, 1.12, 1] } : { scale: 1 }}
                       transition={{ duration: 0.3 }}
                     >
-                      <span className="leading-none">{cfg.emoji}</span>
+                      <cfg.Icon className="h-[18px] w-[18px]" />
                     </motion.div>
 
                     {/* Label */}
                     <span className={`flex-1 text-sm font-semibold transition-colors duration-200 ${
-                      isActive ? cfg.activeText : 'text-gray-600'
+                      isActive ? 'text-rose-700' : 'text-ink/70'
                     }`}>
                       {cat}
                     </span>
@@ -326,7 +327,7 @@ function SidebarFilters({ activeCategory, filters, setFilters, onClearAll, onCat
                           animate={{ scale: 1, opacity: 1, rotate: 0 }}
                           exit={{ scale: 0, opacity: 0, rotate: 45 }}
                           transition={{ type: 'spring', stiffness: 500, damping: 25 }}
-                          className={`w-4 h-4 rounded-full bg-gradient-to-br ${cfg.activeGradient} flex items-center justify-center flex-shrink-0`}
+                          className="w-4 h-4 rounded-full bg-rose-500 flex items-center justify-center flex-shrink-0"
                         >
                           <CheckIcon className="w-2.5 h-2.5 text-white" />
                         </motion.div>
@@ -338,7 +339,7 @@ function SidebarFilters({ activeCategory, filters, setFilters, onClearAll, onCat
                 {/* Accessories subcategories */}
                 {cat === 'Accessories' && isActive && (
                   <motion.div
-                    className="ml-5 mt-1 space-y-0.5 border-l-2 border-amber-200 pl-2"
+                    className="ml-5 mt-1 space-y-0.5 border-l-2 border-rose-100 pl-2"
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: 'auto' }}
                     exit={{ opacity: 0, height: 0 }}
@@ -357,8 +358,8 @@ function SidebarFilters({ activeCategory, filters, setFilters, onClearAll, onCat
                           transition={{ delay: si * 0.05, duration: 0.25 }}
                         >
                           <motion.div
-                            className={`relative flex items-center gap-3 px-3 py-2.5 rounded-xl overflow-hidden cursor-pointer transition-colors duration-200 ${
-                              isSubActive ? 'bg-gray-50' : 'hover:bg-gray-50/60'
+                            className={`group relative flex items-center gap-3 px-3 py-2.5 rounded-xl overflow-hidden cursor-pointer transition-colors duration-200 ${
+                              isSubActive ? 'bg-rose-50' : 'hover:bg-rose-50/60'
                             }`}
                             whileHover={{ x: 3 }}
                             whileTap={{ scale: 0.97 }}
@@ -367,7 +368,7 @@ function SidebarFilters({ activeCategory, filters, setFilters, onClearAll, onCat
                             <AnimatePresence>
                               {isSubActive && (
                                 <motion.div
-                                  className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-r-full bg-gradient-to-b from-amber-400 to-orange-400"
+                                  className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-5 rounded-r-full bg-rose-400"
                                   initial={{ scaleY: 0, opacity: 0 }}
                                   animate={{ scaleY: 1, opacity: 1 }}
                                   exit={{ scaleY: 0, opacity: 0 }}
@@ -377,19 +378,17 @@ function SidebarFilters({ activeCategory, filters, setFilters, onClearAll, onCat
                             </AnimatePresence>
 
                             <motion.div
-                              className={`w-7 h-7 rounded-lg flex items-center justify-center text-sm flex-shrink-0 transition-all duration-200 ${
-                                isSubActive
-                                  ? 'bg-gradient-to-br from-amber-400 to-orange-400 shadow-sm shadow-amber-200'
-                                  : 'bg-gradient-to-br from-amber-50 to-yellow-50'
+                              className={`w-7 h-7 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors duration-200 ${
+                                isSubActive ? 'bg-rose-400 text-white shadow-sm shadow-rose-200' : 'bg-rose-50 text-rose-600'
                               }`}
                               animate={isSubActive ? { scale: [1, 1.1, 1] } : { scale: 1 }}
                               transition={{ duration: 0.3 }}
                             >
-                              <span className="leading-none">{sub.emoji}</span>
+                              <sub.Icon className="h-4 w-4" />
                             </motion.div>
 
                             <span className={`flex-1 text-xs font-semibold transition-colors duration-200 ${
-                              isSubActive ? 'text-amber-700' : 'text-gray-500'
+                              isSubActive ? 'text-rose-700' : 'text-ink/60'
                             }`}>
                               {sub.label}
                             </span>
@@ -402,7 +401,7 @@ function SidebarFilters({ activeCategory, filters, setFilters, onClearAll, onCat
                                   animate={{ scale: 1, opacity: 1 }}
                                   exit={{ scale: 0, opacity: 0 }}
                                   transition={{ type: 'spring', stiffness: 500, damping: 25 }}
-                                  className="w-3.5 h-3.5 rounded-full bg-gradient-to-br from-amber-400 to-orange-400 flex items-center justify-center flex-shrink-0"
+                                  className="w-3.5 h-3.5 rounded-full bg-rose-400 flex items-center justify-center flex-shrink-0"
                                 >
                                   <CheckIcon className="w-2 h-2 text-white" />
                                 </motion.div>
@@ -526,27 +525,27 @@ function SidebarFilters({ activeCategory, filters, setFilters, onClearAll, onCat
       <CollapsibleSection title="Special">
         <div className="space-y-1.5">
           {[
-            { key:'trending', label:'🔥 Trending',    desc:'Most popular items' },
-            { key:'isNew',    label:'✨ New Arrivals', desc:'Just added'         },
-            { key:'inStockOnly', label:'✅ In Stock',  desc:'Available now'      },
-          ].map(({ key, label, desc }) => {
+            { key:'trending', label:'Trending',    desc:'Most popular items', Icon: IconTrend },
+            { key:'isNew',    label:'New Arrivals', desc:'Just added',        Icon: IconTag },
+            { key:'inStockOnly', label:'In Stock',  desc:'Available now',     Icon: IconCheckCircle },
+          ].map(({ key, label, desc, Icon }) => {
             const isOn = filters[key as keyof Filters] as boolean;
             return (
               <motion.button type="button" key={key}
                 onClick={() => setFilters({ ...filters, [key]: !isOn })}
-                className={`flex items-start gap-3 w-full px-3 py-2.5 rounded-xl text-left transition-all duration-150 ${
+                className={`group flex items-start gap-3 w-full px-3 py-2.5 rounded-xl text-left transition-colors duration-150 ${
                   isOn ? 'bg-pink-50 border border-pink-200' : 'hover:bg-pink-50/40 border border-transparent'
                 }`}
                 whileHover={{ x: 2 }} whileTap={{ scale: 0.98 }}
               >
-                <motion.div className={`w-4 h-4 mt-0.5 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-all ${isOn ? 'bg-pink-300 border-pink-300' : 'border-pink-200'}`}
+                <motion.div className={`w-4 h-4 mt-0.5 rounded-full border-2 flex-shrink-0 flex items-center justify-center transition-all ${isOn ? 'bg-rose-500 border-pink-300' : 'border-pink-200'}`}
                   animate={{ scale: isOn ? [1,1.2,1] : 1 }} transition={{ duration: 0.25 }}>
                   <AnimatePresence>
                     {isOn && <motion.div key="dot" className="w-1.5 h-1.5 bg-white rounded-full" initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }} />}
                   </AnimatePresence>
                 </motion.div>
                 <div>
-                  <p className={`text-sm font-medium ${isOn ? 'text-pink-600' : 'text-gray-700'}`}>{label}</p>
+                  <p className={`flex items-center gap-1.5 text-sm font-medium ${isOn ? 'text-rose-600' : 'text-ink/80'}`}><Icon className="h-4 w-4 text-rose-500" />{label}</p>
                   <p className="text-[11px] text-gray-400 mt-0.5">{desc}</p>
                 </div>
               </motion.button>
@@ -604,7 +603,7 @@ function Pagination({ page, totalPages, onPage }: { page:number; totalPages:numb
             onClick={() => onPage(p as number)}
             className={`w-9 h-9 rounded-xl text-sm font-semibold border transition-all shadow-sm ${
               p === page
-                ? 'bg-pink-300 text-white border-pink-300 shadow-pink-200'
+                ? 'bg-rose-500 text-white border-rose-500 shadow-rose-200'
                 : 'bg-white border-pink-100 text-gray-600 hover:border-pink-300 hover:text-pink-500'
             }`}
             whileHover={p !== page ? { scale: 1.1 } : {}}
@@ -645,7 +644,17 @@ function ProductsContent() {
   const [totalPages, setTotalPages] = useState(1);
   const [sort,       setSort      ] = useState('createdAt-desc');
   const [sidebarOpen,setSidebarOpen] = useState(false);
-  const [filters,    setFilters   ] = useState<Filters>(DEFAULT_FILTERS);
+  // Navbar, footer and home "view all" links pass these filters in the URL.
+  const urlTrending = searchParams.get('trending') === 'true';
+  const urlNew      = searchParams.get('new') === 'true';
+  const urlSub      = searchParams.get('subcategory') || '';
+  const [filters,    setFilters   ] = useState<Filters>(() => ({ ...DEFAULT_FILTERS, trending: urlTrending, isNew: urlNew, subcategory: urlSub }));
+  const urlFilterKey = `${urlTrending}|${urlNew}|${urlSub}`;
+  const [syncedUrlKey, setSyncedUrlKey] = useState(urlFilterKey);
+  if (syncedUrlKey !== urlFilterKey) {
+    setSyncedUrlKey(urlFilterKey);
+    setFilters((prev) => ({ ...prev, trending: urlTrending, isNew: urlNew, subcategory: urlSub }));
+  }
   const [viewMode,   setViewMode  ] = useState<'grid'|'list'>('grid');
   const topRef = useRef<HTMLDivElement>(null);
 
@@ -727,9 +736,9 @@ function ProductsContent() {
   }
   if (filters.priceMin || filters.priceMax) chips.push({ id:'price',    label:`₹${filters.priceMin||'0'} – ₹${filters.priceMax||'∞'}`, clear:() => setFilters(prev => ({...prev,priceMin:'',priceMax:''})) });
   if (filters.rating > 0)  chips.push({ id:'rating',   label:`${filters.rating}+ Stars`, clear:() => setFilters(prev => ({...prev,rating:0}))         });
-  if (filters.trending)    chips.push({ id:'trending',  label:'🔥 Trending',             clear:() => setFilters(prev => ({...prev,trending:false}))    });
-  if (filters.isNew)       chips.push({ id:'new',       label:'✨ New Arrivals',          clear:() => setFilters(prev => ({...prev,isNew:false}))       });
-  if (filters.inStockOnly) chips.push({ id:'stock',     label:'✅ In Stock',             clear:() => setFilters(prev => ({...prev,inStockOnly:false})) });
+  if (filters.trending)    chips.push({ id:'trending',  label:'Trending',             clear:() => setFilters(prev => ({...prev,trending:false}))    });
+  if (filters.isNew)       chips.push({ id:'new',       label:'New Arrivals',          clear:() => setFilters(prev => ({...prev,isNew:false}))       });
+  if (filters.inStockOnly) chips.push({ id:'stock',     label:'In Stock',             clear:() => setFilters(prev => ({...prev,inStockOnly:false})) });
 
   const gridKey = `${page}-${sort}-${category}-${search}-${JSON.stringify(filters)}`;
 
@@ -737,60 +746,11 @@ function ProductsContent() {
     <div className="min-h-screen bg-pink-50/30" ref={topRef}>
 
       {/* ── HERO BANNER ── */}
-      <motion.div
-        className={`relative bg-gradient-to-r ${meta.gradient} overflow-hidden`}
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0  }}
-        transition={{ duration: 0.5, ease: [0.22,1,0.36,1] }}
-      >
-        <div className="absolute inset-0 opacity-20 category-hero-dots" />
-        <div className="relative w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-10 sm:py-14">
-          <motion.nav
-            className={`flex items-center gap-1.5 text-xs mb-3 ${meta.textColor} opacity-70`}
-            initial={{ opacity: 0, x: -12 }}
-            animate={{ opacity: 0.7, x: 0  }}
-            transition={{ delay: 0.1, duration: 0.4 }}
-          >
-            <Link href="/" className="hover:opacity-100 transition-opacity">Home</Link>
-            <span>/</span>
-            <span className="font-semibold opacity-100">{search ? `Search: "${search}"` : activeCategory}</span>
-          </motion.nav>
-
-          <div className="grid grid-cols-[1fr_auto] items-start gap-3 sm:gap-4">
-            <motion.div initial={{ opacity:0, y:16 }} animate={{ opacity:1, y:0 }} transition={{ delay:0.15, duration:0.45 }}>
-              <div className="flex items-center gap-3 mb-1">
-                <motion.span
-                  className="text-4xl"
-                  animate={{ rotate: [0,-8,8,-4,4,0] }}
-                  transition={{ delay: 0.4, duration: 0.7 }}
-                >{meta.emoji}</motion.span>
-                <h1 className={`text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight ${meta.textColor}`}>
-                  {search ? `"${search}"` : activeCategory === 'All' ? 'All Products' : activeCategory}
-                </h1>
-              </div>
-              <p className={`text-sm sm:text-base mt-1 ml-[3.25rem] ${meta.textColor} opacity-70`}>{meta.desc}</p>
-            </motion.div>
-
-            <motion.div
-              className="bg-white/50 backdrop-blur-sm rounded-lg sm:rounded-2xl px-2.5 py-1 sm:px-5 sm:py-3 border border-white/70 text-right shadow-sm shrink-0"
-              initial={{ opacity:0, scale:0.85 }}
-              animate={{ opacity:1, scale:1    }}
-              transition={{ delay:0.25, type:'spring', stiffness:300, damping:22 }}
-            >
-              <p className={`text-[9px] sm:text-xs uppercase tracking-wide font-medium ${meta.textColor} opacity-60`}>Products</p>
-              <motion.p
-                className={`text-sm sm:text-2xl font-bold leading-tight ${meta.textColor}`}
-                key={total}
-                initial={{ opacity:0, y:-8 }}
-                animate={{ opacity:1, y:0  }}
-                transition={{ duration:0.3 }}
-              >
-                {loading && products.length === 0 ? '—' : total}
-              </motion.p>
-            </motion.div>
-          </div>
-        </div>
-      </motion.div>
+      <PageHero
+        title={search ? `Results for “${search}”` : activeCategory === 'All' ? 'Shop Our Collection' : activeCategory}
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Shop', href: '/products' }, ...(activeCategory !== 'All' && !search ? [{ label: activeCategory }] : [])]}
+        sub={<>{meta.desc}{!(loading && products.length === 0) && <> ({total} {total === 1 ? 'product' : 'products'})</>}</>}
+      />
 
       {/* ── MAIN LAYOUT ── */}
       <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-6">
@@ -803,7 +763,7 @@ function ProductsContent() {
             animate={{ opacity:1, x:0   }}
             transition={{ duration:0.5, delay:0.18, ease:[0.22,1,0.36,1] }}
           >
-            <div className="bg-white rounded-2xl border border-pink-100 shadow-sm p-5 sticky top-20">
+            <div className="bg-white rounded-2xl border border-pink-100 shadow-sm p-5 sticky top-28">
               <SidebarFilters activeCategory={activeCategory} filters={filters} setFilters={setFilters} onClearAll={clearAllFilters} onCategoryChange={handleCategoryChange} />
             </div>
           </motion.div>
@@ -833,7 +793,7 @@ function ProductsContent() {
                     {activeFilterCount > 0 && (
                       <motion.span
                         key="count"
-                        className="bg-pink-300 text-white text-xs font-bold rounded-full w-4 h-4 flex items-center justify-center"
+                        className="bg-rose-500 text-white text-xs font-bold rounded-full w-4 h-4 flex items-center justify-center"
                         initial={{ scale:0 }} animate={{ scale:1 }} exit={{ scale:0 }}
                         transition={{ type:'spring', stiffness:500, damping:22 }}
                       >{activeFilterCount}</motion.span>
@@ -968,21 +928,20 @@ function ProductsContent() {
                   exit={{    opacity:0, scale:0.96 }}
                   transition={{ duration:0.3 }}
                 >
-                  <motion.div
-                    className="text-6xl mb-4"
-                    animate={{ y: [0,-8,0], rotate: [-3,3,-3,0] }}
-                    transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-                  >🛍️</motion.div>
-                  <h3 className="text-xl font-semibold text-gray-700 mb-2">No products found</h3>
-                  <p className="text-gray-400 text-sm mb-6 text-center max-w-xs">Try adjusting your filters or browse a different category</p>
+                  <div className="relative mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-rose-50 text-rose-500">
+                    <span className="absolute inset-0 rounded-full border border-rose-200 animate-ping [animation-duration:2.4s] motion-reduce:animate-none" />
+                    <IconBag draw className="h-9 w-9 float-soft" />
+                  </div>
+                  <h3 className="font-serif text-2xl font-semibold text-ink mb-2">No products found</h3>
+                  <p className="text-ink/55 text-sm mb-6 text-center max-w-xs">Try adjusting your filters or browse a different category</p>
                   <div className="flex gap-3">
                     <motion.button type="button" onClick={clearAllFilters}
-                      className="px-5 py-2.5 border-2 border-pink-200 text-pink-500 font-semibold rounded-full hover:bg-pink-300 hover:text-white transition-all text-sm"
+                      className="px-5 py-2.5 border-2 border-pink-200 text-pink-500 font-semibold rounded-full hover:bg-rose-500 hover:text-white transition-all text-sm"
                       whileHover={{ scale:1.05 }} whileTap={{ scale:0.96 }}>
                       Clear Filters
                     </motion.button>
                     <motion.div whileHover={{ scale:1.05 }} whileTap={{ scale:0.96 }}>
-                      <Link href={currentPageHref} onClick={clearAllFilters} className="inline-block px-5 py-2.5 bg-pink-300 text-white font-semibold rounded-full hover:bg-pink-400 transition-all text-sm">
+                      <Link href={currentPageHref} onClick={clearAllFilters} className="inline-block px-5 py-2.5 bg-rose-500 text-white font-semibold rounded-full hover:bg-rose-600 transition-all text-sm">
                         Show All
                       </Link>
                     </motion.div>
@@ -1007,7 +966,7 @@ function ProductsContent() {
                               alt={product.name}
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                             {product.isTrending && (
-                              <span className="absolute top-1.5 left-1.5 bg-pink-300 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full uppercase">Trending</span>
+                              <span className="absolute top-1.5 left-1.5 bg-rose-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full uppercase">Trending</span>
                             )}
                           </div>
                           <div className="flex-1 min-w-0 py-1">
@@ -1103,7 +1062,7 @@ function ProductsContent() {
                     {activeFilterCount > 0 && (
                       <motion.span
                         key="badge"
-                        className="bg-pink-300 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center"
+                        className="bg-rose-500 text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center"
                         initial={{ scale:0 }} animate={{ scale:1 }} exit={{ scale:0 }}
                         transition={{ type:'spring', stiffness:500, damping:22 }}
                       >{activeFilterCount}</motion.span>
@@ -1138,7 +1097,7 @@ export default function ProductsPage() {
             transition={{ duration:1.4, repeat:Infinity }}
           >
             {[0,1,2].map((i) => (
-              <motion.div key={i} className="w-3 h-3 bg-pink-300 rounded-full"
+              <motion.div key={i} className="w-3 h-3 bg-rose-500 rounded-full"
                 animate={{ y:[0,-10,0] }}
                 transition={{ duration:0.7, repeat:Infinity, delay: i*0.14 }}
               />

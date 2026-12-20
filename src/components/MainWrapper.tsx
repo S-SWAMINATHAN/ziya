@@ -1,7 +1,7 @@
 'use client';
 import { usePathname } from 'next/navigation';
 import { useNavbar } from '@/context/NavbarContext';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 
 export default function MainWrapper({ children }: { children: React.ReactNode }) {
   const { searchOpen } = useNavbar();
@@ -9,7 +9,9 @@ export default function MainWrapper({ children }: { children: React.ReactNode })
   const isAdmin = pathname.startsWith('/admin');
 
   return (
-    <main className={`flex-1 transition-all duration-300 ${isAdmin ? '' : searchOpen ? 'pt-32' : 'pt-16'} ${isAdmin ? '' : 'pb-20 lg:pb-0'}`}>
+    <main className={`flex-1 transition-all duration-300 ${isAdmin ? '' : searchOpen ? 'pt-40' : 'pt-24'}`}>
+      {/* reducedMotion="user": transforms are skipped for people who ask for less motion; fades stay. */}
+      <MotionConfig reducedMotion="user">
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={pathname}
@@ -21,6 +23,7 @@ export default function MainWrapper({ children }: { children: React.ReactNode })
           {children}
         </motion.div>
       </AnimatePresence>
+      </MotionConfig>
     </main>
   );
 }

@@ -5,7 +5,7 @@ import {
   ExclamationTriangleIcon,
   ArrowRightStartOnRectangleIcon,
   TrashIcon,
-} from '@heroicons/react/24/outline';
+} from '@/components/icons/hero';
 
 export type ConfirmDialogType = 'danger' | 'signout' | 'warning';
 

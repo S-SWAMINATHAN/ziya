@@ -1,5 +1,11 @@
 import type { Metadata } from "next";
 import HeroSection from "@/components/home/HeroSection";
+import CategorySection from "@/components/home/CategorySection";
+import TrendingSection from "@/components/home/TrendingSection";
+import NewArrivalsSection from "@/components/home/NewArrivalsSection";
+import BannerSection from "@/components/home/BannerSection";
+import NewsletterSection from "@/components/home/NewsletterSection";
+import ReviewsSection from "@/components/home/ReviewsSection";
 
 export const metadata: Metadata = {
   title: "Korean Dresses & Fashion Online | Chennai, Tamil Nadu – Ziyakart",
@@ -12,10 +18,6 @@ export const metadata: Metadata = {
     images: [{ url: "https://www.ziyakart.com/ziya-logo.png", width: 1200, height: 630, alt: "Ziyakart – Korean Dresses & Fashion Chennai" }],
   },
 };
-import CategorySection from "@/components/home/CategorySection";
-import TrendingSection from "@/components/home/TrendingSection";
-import NewArrivalsSection from "@/components/home/NewArrivalsSection";
-import TestimonialsSection from "@/components/home/TestimonialsSection";
 
 export default function HomePage() {
   return (
@@ -24,7 +26,9 @@ export default function HomePage() {
       <CategorySection />
       <TrendingSection />
       <NewArrivalsSection />
-      <TestimonialsSection />
+      <BannerSection />
+      <NewsletterSection />
+      <ReviewsSection />
     </div>
   );
 }

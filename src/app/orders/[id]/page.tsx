@@ -4,7 +4,7 @@ import { useParams } from 'next/navigation';
 import axios from 'axios';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ChatBubbleLeftEllipsisIcon, MapPinIcon, CreditCardIcon, CheckIcon, PencilSquareIcon, XMarkIcon, TruckIcon, ArrowTopRightOnSquareIcon, ChevronLeftIcon, DocumentArrowDownIcon, ArrowDownTrayIcon, LockClosedIcon } from '@heroicons/react/24/outline';
+import { ChatBubbleLeftEllipsisIcon, MapPinIcon, CreditCardIcon, CheckIcon, PencilSquareIcon, XMarkIcon, TruckIcon, ArrowTopRightOnSquareIcon, ChevronLeftIcon, DocumentArrowDownIcon, ArrowDownTrayIcon, LockClosedIcon } from '@/components/icons/hero';
 import { getCourierTrackUrl, getCourierName } from '@/lib/couriers';
 import { downloadInvoicePDF } from '@/lib/generateInvoicePDF';
 
@@ -103,7 +103,7 @@ export default function OrderDetailPage() {
       {[1, 2, 3].map((i) => (
         <motion.div
           key={i}
-          className="bg-gray-100 rounded-2xl animate-pulse"
+          className="bg-rose-50 rounded-2xl animate-pulse"
           style={{ height: i === 1 ? 64 : 140 }}
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -115,7 +115,7 @@ export default function OrderDetailPage() {
 
   if (!order) return (
     <motion.div
-      className="text-center py-20 text-gray-500"
+      className="text-center py-20 text-ink/60"
       initial={{ opacity: 0, scale: 0.96 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.4 }}
@@ -138,7 +138,7 @@ export default function OrderDetailPage() {
         {/* Back button row */}
         <Link
           href="/orders"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 mb-4 rounded-xl bg-gray-100 hover:bg-rose-50 hover:text-rose-500 text-gray-500 text-sm font-medium transition-all group"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 mb-4 rounded-xl bg-rose-50 hover:bg-rose-50 hover:text-rose-500 text-ink/60 text-sm font-medium transition-all group"
         >
           <ChevronLeftIcon className="w-4 h-4 transition-transform group-hover:-translate-x-0.5" />
           My Orders
@@ -147,15 +147,15 @@ export default function OrderDetailPage() {
         {/* Order title + status */}
         <div className="flex items-start justify-between gap-3 flex-wrap">
           <div>
-            <p className="text-xs text-gray-400 mb-0.5 font-mono">
+            <p className="text-xs text-ink/45 mb-0.5 font-mono">
               {new Date(order.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })}
             </p>
-            <h1 className="text-xl sm:text-2xl font-bold text-gray-900">
+            <h1 className="text-xl sm:text-2xl font-bold text-ink">
               Order #{id.slice(-8).toUpperCase()}
             </h1>
           </div>
           <motion.span
-            className={`text-xs font-semibold px-3 py-1.5 rounded-full capitalize flex-shrink-0 ${STATUS_COLORS[order.status] || 'bg-gray-100 text-gray-600'}`}
+            className={`text-xs font-semibold px-3 py-1.5 rounded-full capitalize flex-shrink-0 ${STATUS_COLORS[order.status] || 'bg-rose-50 text-ink/70'}`}
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.15, duration: 0.3 }}
@@ -168,12 +168,12 @@ export default function OrderDetailPage() {
       {/* Progress tracker */}
       {order.status !== 'cancelled' && (
         <motion.div
-          className="bg-white rounded-2xl border border-gray-100 shadow-sm p-4 sm:p-6 mb-6"
+          className="bg-white rounded-2xl border border-rose-100 shadow-sm p-4 sm:p-6 mb-6"
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         >
-          <h3 className="font-semibold text-gray-700 mb-4 text-sm uppercase tracking-wide">Order Progress</h3>
+          <h3 className="font-semibold text-ink/80 mb-4 text-sm uppercase tracking-wide">Order Progress</h3>
           <div className="flex items-center">
             {STATUS_STEPS.map((step, i) => (
               <div key={step} className="flex items-center flex-1 last:flex-none">
@@ -182,7 +182,7 @@ export default function OrderDetailPage() {
                     className={`w-6 h-6 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-[10px] sm:text-xs font-bold ${
                       i < currentStep  ? 'bg-emerald-400 text-white' :
                       i === currentStep ? 'bg-rose-400 text-white ring-2 sm:ring-4 ring-rose-100' :
-                      'bg-gray-200 text-gray-500'
+                      'bg-gray-200 text-ink/60'
                     }`}
                     initial={{ scale: 0.6, opacity: 0 }}
                     animate={{ scale: 1, opacity: i <= currentStep ? 1 : 0.35 }}
@@ -190,7 +190,7 @@ export default function OrderDetailPage() {
                   >
                     {i < currentStep ? <CheckIcon className="w-3 h-3 sm:w-4 sm:h-4" /> : i + 1}
                   </motion.div>
-                  <span className="text-[9px] sm:text-xs capitalize font-medium text-gray-600 text-center w-10 sm:w-16 leading-tight">{step}</span>
+                  <span className="text-[9px] sm:text-xs capitalize font-medium text-ink/70 text-center w-10 sm:w-16 leading-tight">{step}</span>
                 </div>
                 {i < STATUS_STEPS.length - 1 && (
                   <motion.div
@@ -226,7 +226,7 @@ export default function OrderDetailPage() {
           </div>
           <div>
             <p className="text-xs font-semibold text-blue-600 uppercase tracking-wide mb-1">Update from Ziya</p>
-            <p className="text-sm text-gray-700 leading-relaxed">{order.notes}</p>
+            <p className="text-sm text-ink/80 leading-relaxed">{order.notes}</p>
           </div>
         </motion.div>
       )}
@@ -234,12 +234,12 @@ export default function OrderDetailPage() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Items */}
         <motion.div
-          className="md:col-span-2 bg-white rounded-2xl border border-gray-100 shadow-sm p-6"
+          className="md:col-span-2 bg-white rounded-2xl border border-rose-100 shadow-sm p-6"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
         >
-          <h3 className="font-bold text-gray-800 mb-4">Items Ordered</h3>
+          <h3 className="font-bold text-ink mb-4">Items Ordered</h3>
           <motion.div
             className="space-y-4"
             variants={stagger}
@@ -263,17 +263,17 @@ export default function OrderDetailPage() {
                   />
                 </Link>
                 <div className="flex-1 min-w-0">
-                  <Link href={`/products/${item.productId}`} className="text-sm font-semibold text-gray-800 hover:text-rose-400 line-clamp-2 transition-colors">
+                  <Link href={`/products/${item.productId}`} className="text-sm font-semibold text-ink hover:text-rose-400 line-clamp-2 transition-colors">
                     {item.name}
                   </Link>
                   <div className="flex flex-wrap gap-1.5 mt-1">
-                    {item.size  && <span className="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">Size: {item.size}</span>}
-                    {item.color && <span className="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">{item.color}</span>}
+                    {item.size  && <span className="text-xs bg-rose-50 text-ink/60 px-2 py-0.5 rounded-full">Size: {item.size}</span>}
+                    {item.color && <span className="text-xs bg-rose-50 text-ink/60 px-2 py-0.5 rounded-full">{item.color}</span>}
                   </div>
                   <div className="flex justify-between items-center mt-2">
-                    <span className="text-xs text-gray-400">Qty: {item.quantity}</span>
+                    <span className="text-xs text-ink/45">Qty: {item.quantity}</span>
                     <motion.span
-                      className="font-bold text-gray-800"
+                      className="font-bold text-ink"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       transition={{ delay: 0.3 + i * 0.06 }}
@@ -288,27 +288,27 @@ export default function OrderDetailPage() {
 
           {/* Totals */}
           <motion.div
-            className="border-t border-gray-100 mt-5 pt-4 space-y-2 text-sm"
+            className="border-t border-rose-100 mt-5 pt-4 space-y-2 text-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.4, duration: 0.35 }}
           >
-            <div className="flex justify-between text-gray-500"><span>Subtotal</span><span>₹{order.subtotal?.toLocaleString()}</span></div>
+            <div className="flex justify-between text-ink/60"><span>Subtotal</span><span>₹{order.subtotal?.toLocaleString()}</span></div>
             {order.gst > 0 && (
               <>
-                <div className="flex justify-between text-gray-400 text-xs"><span>CGST</span><span>₹{order.cgst?.toLocaleString()}</span></div>
-                <div className="flex justify-between text-gray-400 text-xs"><span>SGST</span><span>₹{order.sgst?.toLocaleString()}</span></div>
-                <div className="flex justify-between text-gray-500"><span>GST</span><span>₹{order.gst?.toLocaleString()}</span></div>
+                <div className="flex justify-between text-ink/45 text-xs"><span>CGST</span><span>₹{order.cgst?.toLocaleString()}</span></div>
+                <div className="flex justify-between text-ink/45 text-xs"><span>SGST</span><span>₹{order.sgst?.toLocaleString()}</span></div>
+                <div className="flex justify-between text-ink/60"><span>GST</span><span>₹{order.gst?.toLocaleString()}</span></div>
               </>
             )}
-            <div className="flex justify-between text-gray-500">
+            <div className="flex justify-between text-ink/60">
               <span>Shipping</span>
               <span className={order.shippingCost === 0 ? 'text-emerald-500 font-medium' : ''}>{order.shippingCost === 0 ? 'FREE' : `₹${order.shippingCost}`}</span>
             </div>
             {order.discount > 0 && (
               <div className="flex justify-between text-emerald-600"><span>Discount</span><span>-₹{order.discount}</span></div>
             )}
-            <div className="flex justify-between font-bold text-gray-900 text-base border-t border-gray-100 pt-2">
+            <div className="flex justify-between font-bold text-ink text-base border-t border-rose-100 pt-2">
               <span>Total</span>
               <motion.span
                 className="text-rose-500"
@@ -330,13 +330,13 @@ export default function OrderDetailPage() {
           animate="show"
         >
           <motion.div
-            className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5"
+            className="bg-white rounded-2xl border border-rose-100 shadow-sm p-5"
             variants={fadeUp}
             transition={{ duration: 0.4, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="flex items-center gap-2 mb-3">
               <MapPinIcon className="w-4 h-4 text-rose-400" />
-              <h3 className="font-semibold text-gray-800 text-sm">Shipping Address</h3>
+              <h3 className="font-semibold text-ink text-sm">Shipping Address</h3>
               {canEdit && (
                 <button
                   type="button"
@@ -348,8 +348,8 @@ export default function OrderDetailPage() {
                 </button>
               )}
             </div>
-            <div className="text-sm text-gray-600 space-y-0.5">
-              <p className="font-medium text-gray-800">{order.shippingAddress.name}</p>
+            <div className="text-sm text-ink/70 space-y-0.5">
+              <p className="font-medium text-ink">{order.shippingAddress.name}</p>
               <p>{order.shippingAddress.phone}</p>
               <p>{order.shippingAddress.street}</p>
               <p>{order.shippingAddress.city}, {order.shippingAddress.state} {order.shippingAddress.pincode}</p>
@@ -362,21 +362,21 @@ export default function OrderDetailPage() {
           </motion.div>
 
           <motion.div
-            className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5"
+            className="bg-white rounded-2xl border border-rose-100 shadow-sm p-5"
             variants={fadeUp}
             transition={{ duration: 0.4, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="flex items-center gap-2 mb-3">
               <CreditCardIcon className="w-4 h-4 text-rose-400" />
-              <h3 className="font-semibold text-gray-800 text-sm">Payment</h3>
+              <h3 className="font-semibold text-ink text-sm">Payment</h3>
             </div>
             <div className="text-sm space-y-1.5">
-              <div className="flex justify-between text-gray-600">
+              <div className="flex justify-between text-ink/70">
                 <span>Method</span>
                 <span className="uppercase font-medium">{order.paymentMethod}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-600">Status</span>
+                <span className="text-ink/70">Status</span>
                 <motion.span
                   className={`font-semibold capitalize text-xs px-2 py-0.5 rounded-full ${order.paymentStatus === 'paid' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}
                   initial={{ scale: 0.8, opacity: 0 }}
@@ -396,21 +396,21 @@ export default function OrderDetailPage() {
                 </Link>
               )}
               {order.trackingNumber && (
-                <div className="pt-2 border-t border-gray-100 space-y-2">
+                <div className="pt-2 border-t border-rose-100 space-y-2">
                   <div className="flex justify-between">
-                    <span className="text-gray-600 text-xs">Courier</span>
-                    <span className="font-medium text-gray-800 text-xs">{getCourierName(order.courierService)}</span>
+                    <span className="text-ink/70 text-xs">Courier</span>
+                    <span className="font-medium text-ink text-xs">{getCourierName(order.courierService)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600 text-xs">Tracking #</span>
-                    <span className="font-mono font-medium text-indigo-600 break-all text-right max-w-[130px] text-xs">{order.trackingNumber}</span>
+                    <span className="text-ink/70 text-xs">Tracking #</span>
+                    <span className="font-mono font-medium text-rose-600 break-all text-right max-w-[130px] text-xs">{order.trackingNumber}</span>
                   </div>
                   {getCourierTrackUrl(order.courierService, order.trackingNumber) && (
                     <a
                       href={getCourierTrackUrl(order.courierService, order.trackingNumber)!}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-1 w-full flex items-center justify-center gap-2 py-2.5 bg-gradient-to-r from-indigo-500 to-violet-500 text-white text-xs font-bold rounded-xl shadow-sm shadow-indigo-200 hover:from-indigo-600 hover:to-violet-600 transition-all"
+                      className="mt-1 w-full flex items-center justify-center gap-2 py-2.5 bg-gradient-to-r from-rose-500 to-rose-600 text-white text-xs font-bold rounded-xl shadow-sm shadow-rose-200 hover:from-rose-600 hover:to-rose-600 transition-all"
                     >
                       <TruckIcon className="w-3.5 h-3.5" />
                       Track Your Order
@@ -424,15 +424,15 @@ export default function OrderDetailPage() {
 
           {/* Invoice Download */}
           <motion.div
-            className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5"
+            className="bg-white rounded-2xl border border-rose-100 shadow-sm p-5"
             variants={fadeUp}
             transition={{ duration: 0.4, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="flex items-center gap-2 mb-3">
               <DocumentArrowDownIcon className="w-4 h-4 text-rose-400" />
-              <h3 className="font-semibold text-gray-800 text-sm">Invoice</h3>
+              <h3 className="font-semibold text-ink text-sm">Invoice</h3>
             </div>
-            <p className="text-xs text-gray-500 mb-3">Download or print your order invoice</p>
+            <p className="text-xs text-ink/60 mb-3">Download or print your order invoice</p>
             <div className="flex flex-col gap-2">
               <button
                 type="button"
@@ -448,7 +448,7 @@ export default function OrderDetailPage() {
                   const win = window.open(`/api/orders/${id}/invoice`, '_blank');
                   if (win) win.focus();
                 }}
-                className="w-full flex items-center justify-center gap-2 py-2 text-gray-500 text-xs font-medium border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors"
+                className="w-full flex items-center justify-center gap-2 py-2 text-ink/60 text-xs font-medium border border-rose-100 rounded-xl hover:bg-rose-50/50 transition-colors"
               >
                 <DocumentArrowDownIcon className="w-3.5 h-3.5" />
                 View in Browser
@@ -459,29 +459,29 @@ export default function OrderDetailPage() {
           {/* Shipment Info */}
           {(order.status === 'shipped' || order.status === 'delivered') && order.trackingNumber && (
             <motion.div
-              className="bg-gradient-to-br from-indigo-50 to-violet-50 rounded-2xl border border-indigo-100 shadow-sm p-5"
+              className="bg-gradient-to-br from-rose-50 to-rose-50 rounded-2xl border border-rose-100 shadow-sm p-5"
               variants={fadeUp}
               transition={{ duration: 0.4, delay: 0.36, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="flex items-center gap-2 mb-3">
-                <TruckIcon className="w-4 h-4 text-indigo-500" />
-                <h3 className="font-semibold text-gray-800 text-sm">Shipment Details</h3>
+                <TruckIcon className="w-4 h-4 text-rose-500" />
+                <h3 className="font-semibold text-ink text-sm">Shipment Details</h3>
               </div>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-gray-500 text-xs">Status</span>
+                  <span className="text-ink/60 text-xs">Status</span>
                   <span className={`text-xs font-bold px-2 py-0.5 rounded-full capitalize ${
-                    order.status === 'delivered' ? 'bg-emerald-100 text-emerald-700' : 'bg-indigo-100 text-indigo-700'
+                    order.status === 'delivered' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'
                   }`}>
                     {order.status === 'delivered' ? 'Delivered' : 'In Transit'}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-500 text-xs">Courier</span>
-                  <span className="font-medium text-gray-800 text-xs">{getCourierName(order.courierService)}</span>
+                  <span className="text-ink/60 text-xs">Courier</span>
+                  <span className="font-medium text-ink text-xs">{getCourierName(order.courierService)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-500 text-xs">Tracking #</span>
+                  <span className="text-ink/60 text-xs">Tracking #</span>
                   <span className="font-mono font-medium text-indigo-600 text-xs">{order.trackingNumber}</span>
                 </div>
               </div>
@@ -489,7 +489,7 @@ export default function OrderDetailPage() {
           )}
 
           <motion.p
-            className="text-xs text-gray-400 text-center"
+            className="text-xs text-ink/45 text-center"
             variants={fadeUp}
             transition={{ duration: 0.35, delay: 0.38 }}
           >
@@ -513,8 +513,8 @@ export default function OrderDetailPage() {
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="flex items-center justify-between mb-5">
-              <h2 className="text-base font-bold text-gray-900">Update Shipping Address</h2>
-              <button type="button" title="Close" onClick={() => setEditingAddress(false)} className="text-gray-400 hover:text-gray-600 transition-colors">
+              <h2 className="text-base font-bold text-ink">Update Shipping Address</h2>
+              <button type="button" title="Close" onClick={() => setEditingAddress(false)} className="text-ink/45 hover:text-ink/70 transition-colors">
                 <XMarkIcon className="w-5 h-5" />
               </button>
             </div>
@@ -529,13 +529,13 @@ export default function OrderDetailPage() {
                 { key: 'pincode', label: 'Pincode',      placeholder: '6-digit pincode' },
               ] as { key: keyof typeof addressForm; label: string; placeholder: string }[]).map(({ key, label, placeholder }) => (
                 <div key={key}>
-                  <label className="block text-xs font-medium text-gray-600 mb-1">{label}</label>
+                  <label className="block text-xs font-medium text-ink/70 mb-1">{label}</label>
                   <input
                     type="text"
                     value={addressForm[key]}
                     onChange={(e) => setAddressForm((f) => ({ ...f, [key]: e.target.value }))}
                     placeholder={placeholder}
-                    className="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-rose-300 transition"
+                    className="w-full border border-rose-100 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-rose-300 transition"
                   />
                 </div>
               ))}
@@ -549,7 +549,7 @@ export default function OrderDetailPage() {
               <button
                 type="button"
                 onClick={() => setEditingAddress(false)}
-                className="flex-1 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-gray-600 hover:bg-gray-50 transition-colors"
+                className="flex-1 py-2.5 rounded-xl border border-rose-100 text-sm font-medium text-ink/70 hover:bg-rose-50/50 transition-colors"
               >
                 Cancel
               </button>

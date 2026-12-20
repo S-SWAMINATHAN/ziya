@@ -1,4 +1,5 @@
 'use client';
+import PageHero from '@/components/PageHero';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence, type Transition, type Variants, type TargetAndTransition } from 'framer-motion';
 import Link from 'next/link';
@@ -10,7 +11,7 @@ import {
   ShoppingBagIcon, ArrowRightIcon, XCircleIcon,
   ArrowTopRightOnSquareIcon, SparklesIcon,
   UserCircleIcon,
-} from '@heroicons/react/24/outline';
+} from '@/components/icons/hero';
 import { getCourierTrackUrl, getCourierName } from '@/lib/couriers';
 
 const spring: Transition = { type: 'spring', stiffness: 340, damping: 28 };
@@ -132,7 +133,7 @@ function ProgressTracker({ status, doAnimate = true }: { status: string; doAnima
                         <stage.Icon className="w-6 h-6 text-white" />
                       </motion.div>
                     ) : (
-                      <stage.Icon className="w-5 h-5 text-slate-300" />
+                      <stage.Icon className="w-5 h-5 text-ink/30" />
                     )}
                     <motion.span
                       className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full text-[9px] font-black flex items-center justify-center"
@@ -152,11 +153,11 @@ function ProgressTracker({ status, doAnimate = true }: { status: string; doAnima
                     style={{ color: past || active ? stage.color : '#cbd5e1' }}>
                     {stage.label}
                   </p>
-                  <p className="text-[9px] mt-0.5 text-slate-400">{stage.sub}</p>
+                  <p className="text-[9px] mt-0.5 text-ink/45">{stage.sub}</p>
                 </div>
               </div>
               {i < STAGES.length - 1 && (
-                <div className="flex-1 h-1.5 mt-6 mx-1 rounded-full overflow-hidden bg-slate-100">
+                <div className="flex-1 h-1.5 mt-6 mx-1 rounded-full overflow-hidden bg-rose-50">
                   <motion.div
                     className="h-full rounded-full"
                     style={{ background: `linear-gradient(90deg,${STAGES[i].color},${STAGES[i + 1].color})` }}
@@ -193,7 +194,7 @@ function ProgressTracker({ status, doAnimate = true }: { status: string; doAnima
                   transition={{ delay: i * 0.08, type: 'spring', stiffness: 400, damping: 22 }}>
                   {past || active
                     ? <motion.div {...(doAnimate ? stage.iconAnim : {})}><stage.Icon className="w-5 h-5 text-white" /></motion.div>
-                    : <stage.Icon className="w-4 h-4 text-slate-300" />}
+                    : <stage.Icon className="w-4 h-4 text-ink/30" />}
                   {active && doAnimate && (
                     <motion.div className="absolute inset-0 rounded-xl"
                       style={{ background: stage.ring }}
@@ -202,7 +203,7 @@ function ProgressTracker({ status, doAnimate = true }: { status: string; doAnima
                   )}
                 </motion.div>
                 {i < STAGES.length - 1 && (
-                  <div className="w-px flex-1 my-1 min-h-[24px] rounded-full overflow-hidden bg-slate-100">
+                  <div className="w-px flex-1 my-1 min-h-[24px] rounded-full overflow-hidden bg-rose-50">
                     <motion.div className="w-full rounded-full" style={{ background: stage.color }}
                       initial={doAnimate ? { height: '0%' } : false}
                       animate={doAnimate ? { height: i < activeIdx && !isCancelled ? '100%' : '0%' } : undefined}
@@ -214,7 +215,7 @@ function ProgressTracker({ status, doAnimate = true }: { status: string; doAnima
                 <p className="text-sm font-black" style={{ color: past || active ? stage.color : '#cbd5e1' }}>
                   {stage.num} · {stage.label}
                 </p>
-                <p className="text-xs mt-0.5 text-slate-400">{stage.sub}</p>
+                <p className="text-xs mt-0.5 text-ink/45">{stage.sub}</p>
               </div>
             </div>
           );
@@ -254,21 +255,21 @@ function OrderTrackCard({ order }: { order: Order }) {
           <div className="flex gap-1.5 flex-shrink-0">
             {order.items.slice(0, 2).map((item, i) => (
               <motion.img key={i} src={item.image} alt={item.name}
-                className="w-10 h-12 object-cover rounded-xl shadow-sm border border-slate-100"
+                className="w-10 h-12 object-cover rounded-xl shadow-sm border border-rose-100"
                 whileHover={{ scale: 1.08 }} />
             ))}
             {order.items.length > 2 && (
-              <div className="w-10 h-12 rounded-xl flex items-center justify-center text-[10px] font-black text-slate-400 bg-slate-50 border border-slate-100">
+              <div className="w-10 h-12 rounded-xl flex items-center justify-center text-[10px] font-black text-ink/45 bg-rose-50/50 border border-rose-100">
                 +{order.items.length - 2}
               </div>
             )}
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-[11px] text-slate-400 mb-0.5">
+            <p className="text-[11px] text-ink/45 mb-0.5">
               Order #{order._id.slice(-8).toUpperCase()} ·{' '}
               {new Date(order.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
             </p>
-            <p className="font-bold text-slate-900 text-sm truncate">
+            <p className="font-bold text-ink text-sm truncate">
               {order.items.map(i => i.name).join(', ').slice(0, 50)}
               {order.items.map(i => i.name).join(', ').length > 50 ? '…' : ''}
             </p>
@@ -285,10 +286,10 @@ function OrderTrackCard({ order }: { order: Order }) {
                   Cancelled
                 </span>
               )}
-              <span className="text-sm font-black text-slate-400">₹{order.total.toLocaleString()}</span>
+              <span className="text-sm font-black text-ink/45">₹{order.total.toLocaleString()}</span>
             </div>
             {order.status !== 'cancelled' && (
-              <div className="mt-3 h-1.5 rounded-full overflow-hidden bg-slate-100" style={{ maxWidth: '180px' }}>
+              <div className="mt-3 h-1.5 rounded-full overflow-hidden bg-rose-50" style={{ maxWidth: '180px' }}>
                 <motion.div
                   className="h-full rounded-full"
                   style={{ background: activeStage ? `linear-gradient(90deg,${activeStage.color}88,${activeStage.color})` : '#e2e8f0' }}
@@ -300,7 +301,7 @@ function OrderTrackCard({ order }: { order: Order }) {
         </div>
         <motion.div animate={{ rotate: expanded ? 180 : 0 }}
           transition={{ type: 'spring', stiffness: 400, damping: 26 }}
-          className="flex-shrink-0 mt-1 text-slate-300">
+          className="flex-shrink-0 mt-1 text-ink/30">
           <ChevronDownIcon className="w-5 h-5" />
         </motion.div>
       </button>
@@ -343,7 +344,7 @@ function OrderTrackCard({ order }: { order: Order }) {
               )}
               <motion.div whileHover={{ y: -2 }} whileTap={{ scale: 0.97 }} transition={spring} className="mt-4">
                 <Link href={`/orders/${order._id}`}
-                  className="flex items-center justify-center gap-2 py-3 rounded-2xl font-black text-sm text-slate-700 bg-slate-50 border border-slate-200 hover:bg-slate-100 transition-colors">
+                  className="flex items-center justify-center gap-2 py-3 rounded-2xl font-black text-sm text-ink/80 bg-rose-50/50 border border-rose-100 hover:bg-rose-50 transition-colors">
                   View Full Details <ArrowRightIcon className="w-4 h-4" />
                 </Link>
               </motion.div>
@@ -371,52 +372,16 @@ export default function TrackOrderPage() {
   }, [user]);
 
   return (
-    <div className="min-h-screen bg-slate-50 page-enter">
+    <div className="min-h-screen bg-rose-50/50 page-enter">
 
       {/* ══ HERO ══ */}
-      <section className="relative bg-white overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <motion.div className="absolute -top-20 -right-20 w-96 h-96 rounded-full blur-3xl opacity-[0.10]"
-            style={{ background: 'radial-gradient(circle,#6366f1,transparent 70%)' }}
-            animate={{ scale: [1, 1.18, 1] }} transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }} />
-          <motion.div className="absolute -bottom-16 -left-16 w-80 h-80 rounded-full blur-3xl opacity-[0.07]"
-            style={{ background: 'radial-gradient(circle,#10b981,transparent 70%)' }}
-            animate={{ scale: [1, 1.22, 1] }} transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut', delay: 3 }} />
-        </div>
-
-        <div className="relative max-w-4xl mx-auto px-4 pt-20 pb-16 sm:pt-28 sm:pb-20 text-center">
-          <motion.div
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 border border-indigo-100 mb-7"
-            initial={{ opacity: 0, scale: 0.82, y: -14 }} animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ type: 'spring', stiffness: 380, damping: 24 }}>
-            <motion.div animate={{ x: [0, 6, 0, -3, 0], rotate: [0, 2, 0, -2, 0] }}
-              transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}>
-              <TruckIcon className="w-4 h-4 text-indigo-500" />
-            </motion.div>
-            <span className="text-indigo-600 text-xs font-bold tracking-[0.18em] uppercase">Track Order</span>
-          </motion.div>
-
-          <motion.h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 leading-[1.05] mb-4"
-            initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ ...ease, delay: 0.1 }}>
-            Where is{' '}
-            <motion.span
-              className="block mt-1 bg-gradient-to-r from-indigo-500 via-emerald-500 to-amber-500 bg-clip-text text-transparent"
-              style={{ backgroundSize: '300% auto' }}
-              animate={{ backgroundPosition: ['0% center', '100% center', '0% center'] }}
-              transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}>
-              My Order?
-            </motion.span>
-          </motion.h1>
-
-          <motion.p className="text-slate-500 text-base sm:text-lg max-w-md mx-auto leading-relaxed"
-            initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ ...ease, delay: 0.2 }}>
-            Live status for all your orders — from confirmation to your doorstep, every stage tracked.
-          </motion.p>
-        </div>
-        <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
-      </section>
+      <PageHero
+        center
+        eyebrow="Track Order"
+        title="Where is my order?"
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Track Order' }]}
+        sub="Live status for every order, from confirmation to your doorstep."
+      />
 
       <div className="max-w-4xl mx-auto px-4 py-12 space-y-14">
 
@@ -432,8 +397,8 @@ export default function TrackOrderPage() {
                 <ShoppingBagIcon className="w-5 h-5 text-rose-500" />
               </motion.div>
               <div>
-                <h2 className="text-xl font-black text-slate-900">My Orders</h2>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <h2 className="text-xl font-serif font-semibold text-ink">My Orders</h2>
+                <p className="text-xs text-ink/45 mt-0.5">
                   {user ? `${orders.length} order${orders.length !== 1 ? 's' : ''} found` : 'Sign in to see your orders'}
                 </p>
               </div>
@@ -462,8 +427,8 @@ export default function TrackOrderPage() {
                   animate={{ y: [0, -8, 0] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}>
                   <UserCircleIcon className="w-8 h-8 text-indigo-400" />
                 </motion.div>
-                <h3 className="text-slate-900 font-black text-2xl mb-3">Sign in to track your orders</h3>
-                <p className="text-sm text-slate-400 mb-8 max-w-xs mx-auto leading-relaxed">
+                <h3 className="text-ink font-serif font-semibold text-2xl mb-3">Sign in to track your orders</h3>
+                <p className="text-sm text-ink/45 mb-8 max-w-xs mx-auto leading-relaxed">
                   Log in to your Ziya account for real-time tracking on all your orders.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -476,7 +441,7 @@ export default function TrackOrderPage() {
                   </motion.div>
                   <motion.div whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.96 }} transition={spring}>
                     <Link href="/auth/register"
-                      className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl font-black text-sm text-slate-700 bg-slate-100 border border-slate-200 hover:bg-slate-200 transition-colors">
+                      className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl font-black text-sm text-ink/80 bg-rose-50 border border-rose-100 hover:bg-slate-200 transition-colors">
                       Create Account
                     </Link>
                   </motion.div>
@@ -486,20 +451,20 @@ export default function TrackOrderPage() {
           ) : loading ? (
             <div className="space-y-4">
               {[1, 2].map(i => (
-                <div key={i} className="h-28 rounded-3xl animate-pulse bg-slate-100" />
+                <div key={i} className="h-28 rounded-3xl animate-pulse bg-rose-50" />
               ))}
             </div>
           ) : orders.length === 0 ? (
             <motion.div
-              className="rounded-3xl p-16 text-center bg-white border border-slate-100 shadow-sm"
+              className="rounded-3xl p-16 text-center bg-white border border-rose-100 shadow-sm"
               initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}>
               <motion.div
                 className="w-16 h-16 rounded-2xl bg-rose-50 border border-rose-100 flex items-center justify-center mx-auto mb-5"
                 animate={{ y: [0, -6, 0] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}>
                 <ShoppingBagIcon className="w-8 h-8 text-rose-400" />
               </motion.div>
-              <h3 className="text-slate-900 font-black text-xl mb-2">No orders yet</h3>
-              <p className="text-sm text-slate-400 mb-6">Start shopping to see your orders tracked here.</p>
+              <h3 className="text-ink font-serif font-semibold text-xl mb-2">No orders yet</h3>
+              <p className="text-sm text-ink/45 mb-6">Start shopping to see your orders tracked here.</p>
               <motion.div whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.96 }} transition={spring}>
                 <Link href="/products"
                   className="inline-flex items-center gap-2 px-8 py-3.5 rounded-2xl font-black text-sm text-white"
@@ -524,13 +489,13 @@ export default function TrackOrderPage() {
           initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }} transition={ease}>
           <div className="flex items-center gap-3 mb-6">
-            <motion.div className="w-10 h-10 rounded-2xl bg-slate-100 flex items-center justify-center flex-shrink-0"
+            <motion.div className="w-10 h-10 rounded-2xl bg-rose-50 flex items-center justify-center flex-shrink-0"
               animate={{ rotate: [0, 180, 360] }} transition={{ duration: 12, repeat: Infinity, ease: 'linear' }}>
-              <SparklesIcon className="w-5 h-5 text-slate-500" />
+              <SparklesIcon className="w-5 h-5 text-ink/60" />
             </motion.div>
             <div>
-              <h2 className="text-xl font-black text-slate-900">Order Status Guide</h2>
-              <p className="text-xs text-slate-400 mt-0.5">Understanding each stage of your order</p>
+              <h2 className="text-xl font-serif font-semibold text-ink">Order Status Guide</h2>
+              <p className="text-xs text-ink/45 mt-0.5">Understanding each stage of your order</p>
             </div>
           </div>
 
@@ -554,10 +519,10 @@ export default function TrackOrderPage() {
                   </motion.div>
                   <div>
                     <p className="text-[9px] font-black uppercase tracking-widest" style={{ color: `${stage.color}99` }}>{stage.num}</p>
-                    <p className="font-black text-slate-900 text-sm">{stage.label}</p>
+                    <p className="font-black text-ink text-sm">{stage.label}</p>
                   </div>
                 </div>
-                <p className="text-xs text-slate-500 leading-relaxed">{stage.sub}</p>
+                <p className="text-xs text-ink/60 leading-relaxed">{stage.sub}</p>
               </motion.div>
             ))}
 
@@ -573,10 +538,10 @@ export default function TrackOrderPage() {
                 </motion.div>
                 <div>
                   <p className="text-[9px] font-black uppercase tracking-widest text-red-300">06</p>
-                  <p className="font-black text-slate-900 text-sm">Cancelled</p>
+                  <p className="font-black text-ink text-sm">Cancelled</p>
                 </div>
               </div>
-              <p className="text-xs text-slate-500 leading-relaxed">Order was cancelled before processing began.</p>
+              <p className="text-xs text-ink/60 leading-relaxed">Order was cancelled before processing began.</p>
             </motion.div>
           </motion.div>
         </motion.section>

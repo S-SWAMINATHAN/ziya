@@ -22,8 +22,8 @@ import {
   StarIcon,
   CameraIcon,
   Cog6ToothIcon,
-} from '@heroicons/react/24/outline';
-import { HeartIcon as HeartSolid, CheckBadgeIcon, SparklesIcon } from '@heroicons/react/24/solid';
+} from '@/components/icons/hero';
+import { HeartIcon as HeartSolid, CheckBadgeIcon, SparklesIcon } from '@/components/icons/hero-solid';
 import ConfirmDialog from '@/components/ConfirmDialog';
 import { isSameAddressAndPhone } from '@/lib/addressDedupe';
 
@@ -196,7 +196,7 @@ function ProfileContent() {
   const initials = (user?.name || 'Z').split(' ').map((w: string) => w[0]).join('').slice(0, 2).toUpperCase();
 
   return (
-    <div className="min-h-screen bg-gray-50/50">
+    <div className="min-h-screen bg-rose-50/50/50">
 
       {/* ═══════════════════════════ HERO ═══════════════════════════ */}
       <motion.div
@@ -297,7 +297,7 @@ function ProfileContent() {
                 <SparklesIcon className="w-4 h-4 text-rose-300 shrink-0" />
                 <span className="text-xs font-bold uppercase tracking-[0.18em] text-rose-300/80">Ziya Member</span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-none mb-1.5 truncate">
+              <h1 className="text-2xl sm:text-3xl font-serif font-semibold text-white tracking-tight leading-none mb-1.5 truncate">
                 {user?.name || 'My Account'}
               </h1>
               <p className="text-sm text-white/50 truncate">{user?.email}</p>
@@ -356,7 +356,7 @@ function ProfileContent() {
               className={`flex-1 flex items-center justify-center gap-2 py-3 px-2 sm:px-4 text-xs sm:text-sm font-bold rounded-xl transition-all duration-300 ${
                 activeTab === t.key
                   ? 'bg-gradient-to-br from-rose-400 via-rose-500 to-pink-500 text-white shadow-lg shadow-rose-300/40 scale-[1.02]'
-                  : 'text-gray-400 hover:text-gray-700 hover:bg-gray-50/80'
+                  : 'text-ink/45 hover:text-ink/80 hover:bg-rose-50/50/80'
               }`}
             >
               {t.icon}
@@ -387,14 +387,14 @@ function ProfileContent() {
           >
 
             {/* Form — takes 3 cols */}
-            <div className="lg:col-span-3 bg-white rounded-3xl border border-gray-100 shadow-sm shadow-gray-100/80 p-6 sm:p-8">
+            <div className="lg:col-span-3 bg-white rounded-3xl border border-rose-100 shadow-sm shadow-gray-100/80 p-6 sm:p-8">
               <div className="flex items-center gap-3 mb-7">
                 <div className="w-9 h-9 rounded-2xl bg-gradient-to-br from-rose-400 to-pink-500 flex items-center justify-center shadow-md shadow-rose-200">
                   <UserIcon className="w-4.5 h-4.5 text-white" style={{ width: '1.125rem', height: '1.125rem' }} />
                 </div>
                 <div className="flex-1">
-                  <h2 className="text-base font-black text-gray-900 leading-none">Personal Info</h2>
-                  <p className="text-[11px] text-gray-400 mt-0.5">Update your details below</p>
+                  <h2 className="text-base font-serif font-semibold text-ink leading-none">Personal Info</h2>
+                  <p className="text-[11px] text-ink/45 mt-0.5">Update your details below</p>
                 </div>
                 {/* Desktop photo buttons */}
                 <div className="hidden sm:flex items-center gap-2">
@@ -423,35 +423,35 @@ function ProfileContent() {
               <div className="space-y-5">
                 {/* Name */}
                 <div className="group">
-                  <label className="block text-[11px] font-black uppercase tracking-[0.12em] text-gray-400 mb-2 group-focus-within:text-rose-500 transition-colors">
+                  <label className="block text-[11px] font-black uppercase tracking-[0.12em] text-ink/45 mb-2 group-focus-within:text-rose-500 transition-colors">
                     Full Name
                   </label>
                   <div className="relative">
-                    <UserIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-300 group-focus-within:text-rose-400 transition-colors" />
+                    <UserIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink/30 group-focus-within:text-rose-400 transition-colors" />
                     <input
                       type="text"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       placeholder="Your full name"
-                      className="w-full pl-11 pr-4 py-3.5 bg-gray-50 border-2 border-transparent rounded-2xl text-sm font-semibold text-gray-800 placeholder-gray-300 focus:outline-none focus:bg-white focus:border-rose-300 transition-all"
+                      className="w-full pl-11 pr-4 py-3.5 bg-rose-50/50 border-2 border-transparent rounded-2xl text-sm font-semibold text-ink placeholder-gray-300 focus:outline-none focus:bg-white focus:border-rose-300 transition-all"
                     />
                   </div>
                 </div>
 
                 {/* Email */}
                 <div>
-                  <label className="block text-[11px] font-black uppercase tracking-[0.12em] text-gray-400 mb-2">
+                  <label className="block text-[11px] font-black uppercase tracking-[0.12em] text-ink/45 mb-2">
                     Email Address
                   </label>
                   <div className="relative">
-                    <EnvelopeIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-300" />
+                    <EnvelopeIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink/30" />
                     <input
                       type="email"
                       value={user?.email || ''}
                       disabled
                       title="Email address"
                       placeholder="your@email.com"
-                      className="w-full pl-11 pr-20 py-3.5 bg-gray-50 border-2 border-transparent rounded-2xl text-sm font-semibold text-gray-400 cursor-not-allowed"
+                      className="w-full pl-11 pr-20 py-3.5 bg-rose-50/50 border-2 border-transparent rounded-2xl text-sm font-semibold text-ink/45 cursor-not-allowed"
                     />
                     <span className="absolute right-3.5 top-1/2 -translate-y-1/2 inline-flex items-center gap-1 bg-emerald-50 text-emerald-600 text-[10px] font-black px-2.5 py-1 rounded-full border border-emerald-100">
                       <CheckBadgeIcon className="w-3 h-3" />
@@ -462,17 +462,17 @@ function ProfileContent() {
 
                 {/* Phone */}
                 <div className="group">
-                  <label className="block text-[11px] font-black uppercase tracking-[0.12em] text-gray-400 mb-2 group-focus-within:text-rose-500 transition-colors">
+                  <label className="block text-[11px] font-black uppercase tracking-[0.12em] text-ink/45 mb-2 group-focus-within:text-rose-500 transition-colors">
                     Phone Number
                   </label>
                   <div className="relative">
-                    <PhoneIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-300 group-focus-within:text-rose-400 transition-colors" />
+                    <PhoneIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-ink/30 group-focus-within:text-rose-400 transition-colors" />
                     <input
                       type="tel"
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
                       placeholder="+91 00000 00000"
-                      className="w-full pl-11 pr-4 py-3.5 bg-gray-50 border-2 border-transparent rounded-2xl text-sm font-semibold text-gray-800 placeholder-gray-300 focus:outline-none focus:bg-white focus:border-rose-300 transition-all"
+                      className="w-full pl-11 pr-4 py-3.5 bg-rose-50/50 border-2 border-transparent rounded-2xl text-sm font-semibold text-ink placeholder-gray-300 focus:outline-none focus:bg-white focus:border-rose-300 transition-all"
                     />
                   </div>
                 </div>
@@ -492,8 +492,8 @@ function ProfileContent() {
             <div className="lg:col-span-2 flex flex-col gap-4">
 
               {/* Quick links */}
-              <div className="bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden">
-                <p className="px-5 pt-5 pb-3 text-[11px] font-black uppercase tracking-[0.14em] text-gray-400">Quick Access</p>
+              <div className="bg-white rounded-3xl border border-rose-100 shadow-sm overflow-hidden">
+                <p className="px-5 pt-5 pb-3 text-[11px] font-black uppercase tracking-[0.14em] text-ink/45">Quick Access</p>
                 {[
                   {
                     label: 'Manage Addresses',
@@ -520,7 +520,7 @@ function ProfileContent() {
                     label: 'Admin Panel',
                     desc: 'Manage store',
                     icon: <Cog6ToothIcon className="w-5 h-5 text-violet-500" />,
-                    color: 'from-violet-50 to-purple-50',
+                    color: 'from-rose-50 to-blush',
                     action: () => router.push('/admin'),
                   }] : []),
                 ].map((item, i, arr) => (
@@ -534,10 +534,10 @@ function ProfileContent() {
                       {item.icon}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-bold text-gray-800">{item.label}</p>
-                      <p className="text-[11px] text-gray-400">{item.desc}</p>
+                      <p className="text-sm font-bold text-ink">{item.label}</p>
+                      <p className="text-[11px] text-ink/45">{item.desc}</p>
                     </div>
-                    <ChevronRightIcon className="w-4 h-4 text-gray-300 shrink-0" />
+                    <ChevronRightIcon className="w-4 h-4 text-ink/30 shrink-0" />
                   </button>
                 ))}
               </div>
@@ -570,19 +570,19 @@ function ProfileContent() {
           >
 
             {addresses.length === 0 && !showAddForm && (
-              <div className="bg-white rounded-3xl border border-gray-100 shadow-sm p-14 text-center">
+              <div className="bg-white rounded-3xl border border-rose-100 shadow-sm p-14 text-center">
                 <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-rose-100 to-pink-100 flex items-center justify-center mx-auto mb-4">
                   <MapPinIcon className="w-8 h-8 text-rose-300" />
                 </div>
-                <h3 className="font-black text-gray-800 mb-1">No saved addresses</h3>
-                <p className="text-sm text-gray-400">Add a delivery address to speed up checkout.</p>
+                <h3 className="font-serif font-semibold text-ink mb-1">No saved addresses</h3>
+                <p className="text-sm text-ink/45">Add a delivery address to speed up checkout.</p>
               </div>
             )}
 
             {addresses.map((addr, i) => (
               <motion.div
                 key={i}
-                className="relative bg-white rounded-3xl border border-gray-100 shadow-sm hover:shadow-lg hover:shadow-rose-100/30 transition-all duration-300 overflow-hidden"
+                className="relative bg-white rounded-3xl border border-rose-100 shadow-sm hover:shadow-lg hover:shadow-rose-100/30 transition-all duration-300 overflow-hidden"
                 initial={{ opacity: 0, x: -16 }}
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ delay: i * 0.08, duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
@@ -595,15 +595,15 @@ function ProfileContent() {
                       <MapPinIcon className="w-5 h-5 text-rose-400" />
                     </div>
                     <div className="min-w-0">
-                      <p className="font-black text-gray-900 text-sm truncate">{addr.doorNumber}{addr.streetName ? `, ${addr.streetName}` : ''}</p>
-                      {addr.landmark && <p className="text-xs text-gray-400 mt-0.5 truncate">Near {addr.landmark}</p>}
-                      <p className="text-sm text-gray-500 mt-0.5">{addr.city}, {addr.state} — {addr.pincode}</p>
+                      <p className="font-black text-ink text-sm truncate">{addr.doorNumber}{addr.streetName ? `, ${addr.streetName}` : ''}</p>
+                      {addr.landmark && <p className="text-xs text-ink/45 mt-0.5 truncate">Near {addr.landmark}</p>}
+                      <p className="text-sm text-ink/60 mt-0.5">{addr.city}, {addr.state} — {addr.pincode}</p>
                       {addr.phone && (
                         <p className="flex items-center gap-1 text-xs text-rose-500 font-semibold mt-1">
                           <PhoneIcon className="w-3 h-3" /> {addr.phone}
                         </p>
                       )}
-                      <span className="inline-block mt-1.5 text-[10px] font-bold bg-gray-100 text-gray-500 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                      <span className="inline-block mt-1.5 text-[10px] font-bold bg-rose-50 text-ink/60 px-2.5 py-0.5 rounded-full uppercase tracking-wider">
                         {addr.country}
                       </span>
                     </div>
@@ -614,7 +614,7 @@ function ProfileContent() {
                       onClick={() => startEdit(i)}
                       aria-label="Edit address"
                       title="Edit address"
-                      className="p-2.5 rounded-2xl text-gray-300 hover:text-rose-400 hover:bg-rose-50 transition-all"
+                      className="p-2.5 rounded-2xl text-ink/30 hover:text-rose-400 hover:bg-rose-50 transition-all"
                     >
                       <PencilIcon className="w-4 h-4" />
                     </button>
@@ -623,7 +623,7 @@ function ProfileContent() {
                       onClick={() => setRemoveAddrIdx(i)}
                       aria-label="Remove address"
                       title="Remove address"
-                      className="p-2.5 rounded-2xl text-gray-300 hover:text-red-400 hover:bg-red-50 transition-all"
+                      className="p-2.5 rounded-2xl text-ink/30 hover:text-red-400 hover:bg-red-50 transition-all"
                     >
                       <TrashIcon className="w-4 h-4" />
                     </button>
@@ -638,7 +638,7 @@ function ProfileContent() {
                   <div className="w-8 h-8 rounded-xl bg-rose-50 flex items-center justify-center">
                     {editingIdx !== null ? <PencilIcon className="w-4 h-4 text-rose-400" /> : <PlusIcon className="w-4 h-4 text-rose-400" />}
                   </div>
-                  <h3 className="font-black text-gray-900">{editingIdx !== null ? 'Edit Address' : 'New Address'}</h3>
+                  <h3 className="font-serif font-semibold text-ink">{editingIdx !== null ? 'Edit Address' : 'New Address'}</h3>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -660,7 +660,7 @@ function ProfileContent() {
                     );
                     return (
                     <div key={f.key} className={`relative ${f.full ? 'sm:col-span-2' : ''}`}>
-                      <label className="block text-[11px] font-black uppercase tracking-[0.12em] text-gray-400 mb-2">
+                      <label className="block text-[11px] font-black uppercase tracking-[0.12em] text-ink/45 mb-2">
                         {f.label}{f.required && <span className="text-rose-400 ml-0.5">*</span>}
                       </label>
                       <input
@@ -670,7 +670,7 @@ function ProfileContent() {
                         onFocus={() => setActiveSuggestionField(f.key)}
                         onBlur={() => setTimeout(() => setActiveSuggestionField(null), 150)}
                         placeholder={f.placeholder}
-                        className="w-full px-4 py-3.5 bg-gray-50 border-2 border-transparent rounded-2xl text-sm font-semibold text-gray-800 placeholder-gray-300 focus:outline-none focus:bg-white focus:border-rose-300 transition-all"
+                        className="w-full px-4 py-3.5 bg-rose-50/50 border-2 border-transparent rounded-2xl text-sm font-semibold text-ink placeholder-gray-300 focus:outline-none focus:bg-white focus:border-rose-300 transition-all"
                       />
                       {activeSuggestionField === f.key && filtered.length > 0 && (
                         <ul className="absolute z-20 left-0 right-0 mt-1 bg-white border border-rose-100 rounded-2xl shadow-lg overflow-hidden">
@@ -678,7 +678,7 @@ function ProfileContent() {
                             <li
                               key={s}
                               onMouseDown={() => setNewAddress({ ...newAddress, [f.key]: s })}
-                              className="px-4 py-2.5 text-sm text-gray-700 hover:bg-rose-50 hover:text-rose-600 cursor-pointer transition-colors"
+                              className="px-4 py-2.5 text-sm text-ink/80 hover:bg-rose-50 hover:text-rose-600 cursor-pointer transition-colors"
                             >
                               {s}
                             </li>
@@ -701,7 +701,7 @@ function ProfileContent() {
                   <button
                     type="button"
                     onClick={cancelAddressForm}
-                    className="flex-1 sm:flex-none px-8 py-3.5 border-2 border-gray-100 text-gray-500 text-sm font-bold rounded-2xl hover:border-gray-200 hover:text-gray-700 transition-all"
+                    className="flex-1 sm:flex-none px-8 py-3.5 border-2 border-rose-100 text-ink/60 text-sm font-bold rounded-2xl hover:border-rose-100 hover:text-ink/80 transition-all"
                   >
                     Cancel
                   </button>
@@ -711,9 +711,9 @@ function ProfileContent() {
               <button
                 type="button"
                 onClick={() => { setNewAddress(emptyAddress); setEditingIdx(null); setShowAddForm(true); }}
-                className="flex items-center justify-center gap-2.5 w-full py-5 border-2 border-dashed border-gray-200 rounded-3xl text-sm font-bold text-gray-400 hover:border-rose-300 hover:text-rose-500 hover:bg-rose-50/30 transition-all group"
+                className="flex items-center justify-center gap-2.5 w-full py-5 border-2 border-dashed border-rose-100 rounded-3xl text-sm font-bold text-ink/45 hover:border-rose-300 hover:text-rose-500 hover:bg-rose-50/30 transition-all group"
               >
-                <span className="w-7 h-7 rounded-full bg-gray-100 group-hover:bg-rose-100 flex items-center justify-center transition-colors">
+                <span className="w-7 h-7 rounded-full bg-rose-50 group-hover:bg-rose-100 flex items-center justify-center transition-colors">
                   <PlusIcon className="w-4 h-4" />
                 </span>
                 Add New Address
@@ -732,7 +732,7 @@ function ProfileContent() {
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
           >
             {wishlistItems.length === 0 ? (
-              <div className="bg-white rounded-3xl border border-gray-100 shadow-sm py-20 text-center">
+              <div className="bg-white rounded-3xl border border-rose-100 shadow-sm py-20 text-center">
                 {/* Heart illustration */}
                 <div className="relative w-24 h-24 mx-auto mb-6">
                   <div className="w-24 h-24 rounded-full bg-gradient-to-br from-rose-100 to-pink-100 flex items-center justify-center">
@@ -742,8 +742,8 @@ function ProfileContent() {
                     <PlusIcon className="w-4 h-4 text-white" />
                   </span>
                 </div>
-                <h3 className="text-xl font-black text-gray-900 mb-2">Your wishlist is empty</h3>
-                <p className="text-sm text-gray-400 max-w-xs mx-auto mb-8 leading-relaxed">
+                <h3 className="text-xl font-serif font-semibold text-ink mb-2">Your wishlist is empty</h3>
+                <p className="text-sm text-ink/45 max-w-xs mx-auto mb-8 leading-relaxed">
                   Tap the heart on any product to save it here and shop it later.
                 </p>
                 <Link
@@ -759,13 +759,13 @@ function ProfileContent() {
                 {/* Header row */}
                 <div className="flex items-center justify-between mb-5">
                   <div>
-                    <h2 className="text-lg font-black text-gray-900">
+                    <h2 className="text-lg font-serif font-semibold text-ink">
                       Saved Items
                       <span className="ml-2 text-xs font-bold bg-rose-100 text-rose-500 px-2 py-0.5 rounded-full align-middle">
                         {wishlistItems.length}
                       </span>
                     </h2>
-                    <p className="text-xs text-gray-400 mt-0.5">Your curated collection</p>
+                    <p className="text-xs text-ink/45 mt-0.5">Your curated collection</p>
                   </div>
                   <Link
                     href="/products"
@@ -790,12 +790,12 @@ function ProfileContent() {
                     return (
                       <motion.div
                         key={item.productId}
-                        className="group bg-white rounded-3xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-2xl hover:shadow-rose-100/40 hover:-translate-y-1.5 transition-all duration-300"
+                        className="group bg-white rounded-3xl border border-rose-100 shadow-sm overflow-hidden hover:shadow-2xl hover:shadow-rose-100/40 hover:-translate-y-1.5 transition-all duration-300"
                         variants={{ hidden: { opacity: 0, y: 20, scale: 0.95 }, show: { opacity: 1, y: 0, scale: 1 } }}
                         transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
                       >
                         {/* Image area */}
-                        <div className="relative aspect-[3/4] bg-gray-50 overflow-hidden">
+                        <div className="relative aspect-[3/4] bg-rose-50/50 overflow-hidden">
                           <img
                             src={item.image || 'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&h=533&fit=crop'}
                             alt={item.name}
@@ -824,7 +824,7 @@ function ProfileContent() {
                             </button>
                             <Link
                               href={`/products/${item.productId}`}
-                              className="flex-1 h-9 rounded-xl bg-white text-gray-900 text-xs font-black flex items-center justify-center hover:bg-rose-400 hover:text-white transition-colors"
+                              className="flex-1 h-9 rounded-xl bg-white text-ink text-xs font-black flex items-center justify-center hover:bg-rose-400 hover:text-white transition-colors"
                             >
                               View
                             </Link>
@@ -835,16 +835,16 @@ function ProfileContent() {
                         <div className="p-3">
                           <p className="text-[9px] font-black uppercase tracking-[0.15em] text-rose-400 mb-1">{item.category}</p>
                           <Link href={`/products/${item.productId}`}>
-                            <h4 className="text-sm font-bold text-gray-800 line-clamp-2 leading-snug hover:text-rose-500 transition-colors">
+                            <h4 className="text-sm font-bold text-ink line-clamp-2 leading-snug hover:text-rose-500 transition-colors">
                               {item.name}
                             </h4>
                           </Link>
                           <div className="flex items-baseline gap-1.5 mt-2">
-                            <span className="text-sm font-black text-gray-900">
+                            <span className="text-sm font-black text-ink">
                               ₹{(item.discountPrice || item.price).toLocaleString()}
                             </span>
                             {item.discountPrice && (
-                              <span className="text-xs text-gray-400 line-through">
+                              <span className="text-xs text-ink/45 line-through">
                                 ₹{item.price.toLocaleString()}
                               </span>
                             )}

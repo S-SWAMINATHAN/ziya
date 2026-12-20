@@ -1,4 +1,5 @@
 'use client';
+import PageHero from '@/components/PageHero';
 import { motion, type Transition, type Variants } from 'framer-motion';
 import { FaWhatsapp, FaInstagram } from 'react-icons/fa';
 import {
@@ -6,7 +7,7 @@ import {
   ChatBubbleLeftEllipsisIcon, QuestionMarkCircleIcon,
   TruckIcon, PhoneIcon, CheckCircleIcon, SparklesIcon,
   MapPinIcon,
-} from '@heroicons/react/24/outline';
+} from '@/components/icons/hero';
 import Link from 'next/link';
 
 const spring: Transition = { type: 'spring', stiffness: 360, damping: 30 };
@@ -85,62 +86,21 @@ const hours = [
 
 export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-slate-50 page-enter">
+    <div className="min-h-screen bg-rose-50/50 page-enter">
 
       {/* ══ HERO ══ */}
-      <section className="relative bg-white overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <motion.div className="absolute -top-20 -right-20 w-96 h-96 rounded-full blur-3xl opacity-[0.10]"
-            style={{ background: 'radial-gradient(circle,#f43f5e,transparent 70%)' }}
-            animate={{ scale: [1, 1.18, 1] }} transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }} />
-          <motion.div className="absolute -bottom-16 -left-16 w-80 h-80 rounded-full blur-3xl opacity-[0.07]"
-            style={{ background: 'radial-gradient(circle,#8b5cf6,transparent 70%)' }}
-            animate={{ scale: [1, 1.22, 1] }} transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut', delay: 3 }} />
-        </div>
-
-        <div className="relative max-w-4xl mx-auto px-4 pt-20 pb-16 sm:pt-28 sm:pb-20 text-center">
-          <motion.div
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-100 mb-7"
-            initial={{ opacity: 0, scale: 0.8, y: -12 }} animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={spring}>
-            <motion.div animate={{ rotate: [0, -12, 12, -6, 0] }}
-              transition={{ duration: 4, repeat: Infinity, repeatDelay: 2 }}>
-              <ChatBubbleLeftEllipsisIcon className="w-4 h-4 text-rose-500" />
-            </motion.div>
-            <span className="text-rose-600 text-xs font-bold tracking-[0.18em] uppercase">Contact Us</span>
-          </motion.div>
-
-          <motion.h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 leading-[1.05] mb-4"
-            initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ ...ease, delay: 0.1 }}>
-            We&apos;re here to{' '}
-            <motion.span
-              className="block mt-1 bg-gradient-to-r from-rose-500 via-pink-500 to-violet-500 bg-clip-text text-transparent"
-              style={{ backgroundSize: '200% auto' }}
-              animate={{ backgroundPosition: ['0% center', '100% center', '0% center'] }}
-              transition={{ duration: 5, repeat: Infinity, ease: 'linear' }}>
-              help you.
-            </motion.span>
-          </motion.h1>
-
-          <motion.p className="text-slate-500 text-base sm:text-lg max-w-md mx-auto leading-relaxed mb-10"
-            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ ...ease, delay: 0.18 }}>
-            Reach out any way you like — style questions, order updates, or just a hello.
-          </motion.p>
-
-          {/* Live indicator */}
-          <motion.div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 border border-emerald-100"
-            initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}
-            transition={{ ...spring, delay: 0.3 }}>
-            <motion.div className="w-2 h-2 rounded-full bg-emerald-500"
-              animate={{ scale: [1, 1.5, 1], opacity: [1, 0.5, 1] }}
-              transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }} />
-            <span className="text-emerald-700 text-xs font-semibold">Support available Mon–Sat</span>
-          </motion.div>
-        </div>
-        <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
-      </section>
+      <PageHero
+        center
+        eyebrow="Contact Us"
+        title="We're here to help you"
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
+        sub="Reach out any way you like: style questions, order updates, or just a hello."
+      >
+        <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-rose-200 bg-white/80 px-4 py-2 text-xs font-semibold text-rose-700">
+            <span className="relative flex h-2 w-2"><span className="absolute inset-0 animate-ping rounded-full bg-emerald-400/70 motion-reduce:animate-none" /><span className="relative h-2 w-2 rounded-full bg-emerald-500" /></span>
+            Support available Mon–Sat
+          </span>
+      </PageHero>
 
       {/* ══ CHANNEL CARDS ══ */}
       <section className="max-w-5xl mx-auto px-4 pt-10 pb-8">
@@ -194,8 +154,8 @@ export default function ContactPage() {
                 </div>
 
                 {/* Content */}
-                <h3 className="font-black text-slate-900 text-lg mb-1">{ch.label}</h3>
-                <p className="text-slate-500 text-xs leading-relaxed mb-3">{ch.sub}</p>
+                <h3 className="font-serif font-semibold text-ink text-lg mb-1">{ch.label}</h3>
+                <p className="text-ink/60 text-xs leading-relaxed mb-3">{ch.sub}</p>
                 <p className="font-bold text-sm break-all mb-4" style={{ color: ch.badge.color }}>{ch.handle}</p>
 
                 {/* CTA row */}
@@ -214,7 +174,7 @@ export default function ContactPage() {
       {/* ══ HOURS + CONTACTS ══ */}
       <section className="max-w-5xl mx-auto px-4 pb-10">
         <motion.div
-          className="bg-white rounded-3xl overflow-hidden border border-slate-100 shadow-sm"
+          className="bg-white rounded-3xl overflow-hidden border border-rose-100 shadow-sm"
           initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }} transition={ease}>
 
@@ -229,8 +189,8 @@ export default function ContactPage() {
                   <ClockIcon className="w-5 h-5 text-rose-500" />
                 </motion.div>
                 <div>
-                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Availability</p>
-                  <h2 className="text-lg font-black text-slate-900">Support Hours</h2>
+                  <p className="text-[10px] font-black text-ink/45 uppercase tracking-widest">Availability</p>
+                  <h2 className="text-lg font-serif font-semibold text-ink">Support Hours</h2>
                 </div>
               </div>
 
@@ -244,7 +204,7 @@ export default function ContactPage() {
                       <motion.span className={`w-2 h-2 rounded-full flex-shrink-0 ${row.open ? 'bg-emerald-400' : 'bg-slate-300'}`}
                         animate={row.open ? { scale: [1, 1.5, 1] } : {}}
                         transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }} />
-                      <span className="text-sm text-slate-700 font-medium">{row.day}</span>
+                      <span className="text-sm text-ink/80 font-medium">{row.day}</span>
                     </div>
                     <motion.span
                       className="text-xs font-bold px-3 py-1 rounded-full"
@@ -275,13 +235,13 @@ export default function ContactPage() {
             {/* Contacts */}
             <div className="p-7 sm:p-8">
               <div className="flex items-center gap-3 mb-6">
-                <motion.div className="w-10 h-10 rounded-xl flex items-center justify-center bg-sky-50 border border-sky-100 flex-shrink-0"
+                <motion.div className="w-10 h-10 rounded-xl flex items-center justify-center bg-rose-50 border border-rose-100 flex-shrink-0"
                   animate={{ y: [0, -4, 0] }} transition={{ duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}>
-                  <PhoneIcon className="w-5 h-5 text-sky-500" />
+                  <PhoneIcon className="w-5 h-5 text-rose-500" />
                 </motion.div>
                 <div>
-                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Direct</p>
-                  <h2 className="text-lg font-black text-slate-900">Reach Us At</h2>
+                  <p className="text-[10px] font-black text-ink/45 uppercase tracking-widest">Direct</p>
+                  <h2 className="text-lg font-serif font-semibold text-ink">Reach Us At</h2>
                 </div>
               </div>
 
@@ -308,7 +268,7 @@ export default function ContactPage() {
                       <p className="text-[10px] font-black uppercase tracking-widest" style={{ color: `${color}99` }}>{label}</p>
                       <p className="text-sm font-bold truncate" style={{ color }}>{val}</p>
                     </div>
-                    <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-600 transition-colors flex-shrink-0" />
+                    <ArrowTopRightOnSquareIcon className="w-3.5 h-3.5 text-ink/45 group-hover:text-ink/70 transition-colors flex-shrink-0" />
                   </motion.a>
                 ))}
               </div>
@@ -320,15 +280,15 @@ export default function ContactPage() {
       {/* ══ LOCATION NOTE ══ */}
       <section className="max-w-5xl mx-auto px-4 pb-8">
         <motion.div
-          className="flex items-center gap-4 bg-white rounded-2xl border border-slate-100 px-6 py-4 shadow-sm"
+          className="flex items-center gap-4 bg-white rounded-2xl border border-rose-100 px-6 py-4 shadow-sm"
           initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }} transition={ease}>
           <motion.div className="w-9 h-9 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center flex-shrink-0"
             animate={{ y: [0, -3, 0] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}>
             <MapPinIcon className="w-4 h-4 text-rose-500" />
           </motion.div>
-          <p className="text-sm text-slate-600">
-            <span className="font-semibold text-slate-800">Ziya – The Fashion Closet</span>{' '}
+          <p className="text-sm text-ink/70">
+            <span className="font-semibold text-ink">Ziya – The Fashion Closet</span>{' '}
             · Operates across India, with support available Mon–Sat.
           </p>
         </motion.div>
@@ -341,7 +301,7 @@ export default function ContactPage() {
           <motion.div animate={{ rotate: [0, 180, 360] }} transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}>
             <SparklesIcon className="w-4 h-4 text-rose-400" />
           </motion.div>
-          <p className="text-xs font-black uppercase tracking-widest text-slate-400">Quick Links</p>
+          <p className="text-xs font-black uppercase tracking-widest text-ink/45">Quick Links</p>
         </motion.div>
 
         <motion.div className="grid sm:grid-cols-3 gap-3"
@@ -362,11 +322,11 @@ export default function ContactPage() {
                     <link.Icon className="w-5 h-5" style={{ color: link.color }} />
                   </motion.div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-bold text-slate-900 text-sm">{link.label}</p>
-                    <p className="text-slate-400 text-xs truncate">{link.sub}</p>
+                    <p className="font-bold text-ink text-sm">{link.label}</p>
+                    <p className="text-ink/45 text-xs truncate">{link.sub}</p>
                   </div>
                   <motion.div animate={{ x: [0, 3, 0] }} transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}>
-                    <ArrowTopRightOnSquareIcon className="w-4 h-4 text-slate-300 group-hover:text-slate-500 transition-colors flex-shrink-0" />
+                    <ArrowTopRightOnSquareIcon className="w-4 h-4 text-ink/30 group-hover:text-ink/60 transition-colors flex-shrink-0" />
                   </motion.div>
                 </motion.div>
               </Link>

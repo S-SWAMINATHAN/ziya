@@ -103,7 +103,7 @@ function InvoiceContent() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <p className="text-4xl mb-3">📄</p>
+          <p className="mb-3 flex justify-center text-rose-400"><svg viewBox="0 0 24 24" className="h-10 w-10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 7 3.5Z" /><path d="M14 3.5v4h4M9 12h6M9 15.5h6" /></svg></p>
           <h2 className="text-xl font-semibold text-gray-700">{error || 'Invoice not found'}</h2>
           <a href="/orders" className="mt-4 inline-block px-6 py-2 bg-rose-400 text-white rounded-full text-sm hover:bg-rose-500">
             View Orders

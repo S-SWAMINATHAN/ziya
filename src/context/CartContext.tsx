@@ -65,7 +65,6 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const addItem = useCallback((newItem: CartItem) => {
     if (!user) {
       toast.error('Please sign in to add items to your cart', {
-        icon: '🔒',
         duration: 3000,
       });
       setTimeout(() => { window.location.href = '/auth/login'; }, 800);

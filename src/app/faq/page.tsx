@@ -1,13 +1,14 @@
 'use client';
+import PageHero from '@/components/PageHero';
 import { useState } from 'react';
 import { motion, AnimatePresence, type Transition, type Variants } from 'framer-motion';
 import {
   ChevronDownIcon, ChatBubbleLeftEllipsisIcon,
   ShoppingBagIcon, TruckIcon, ArrowPathIcon,
-  CreditCardIcon, SparklesIcon, QuestionMarkCircleIcon,
+  CreditCardIcon, SparklesIcon, HangerIcon,
   EnvelopeIcon, MagnifyingGlassIcon, StarIcon,
-} from '@heroicons/react/24/outline';
-import { CheckCircleIcon } from '@heroicons/react/24/solid';
+} from '@/components/icons/hero';
+import { CheckCircleIcon } from '@/components/icons/hero-solid';
 import Link from 'next/link';
 
 const spring: Transition = { type: 'spring', stiffness: 360, damping: 30 };
@@ -21,7 +22,7 @@ const stagger = (s = 0.08, d = 0.04): Variants => ({
 const faqCategories = [
   {
     id: 'orders', label: 'Orders', Icon: ShoppingBagIcon,
-    color: '#f43f5e', bg: '#fff1f2', border: '#fecdd3', ring: 'rgba(244,63,94,0.12)',
+    color: '#d6386f', bg: '#fff1f2', border: '#fecdd3', ring: 'rgba(214,56,111,0.12)',
     iconAnim: { animate: { y: [0, -2, 0], rotate: [0, -6, 0] }, transition: { duration: 2, repeat: Infinity, ease: 'easeInOut' as const, repeatDelay: 2 } },
     questions: [
       { q: 'How do I place an order?', a: 'Browse our collections, add items to your cart, and proceed to checkout. Pay via Razorpay (UPI, cards, net banking). You\'ll receive a confirmation email with your order ID right away.' },
@@ -32,7 +33,7 @@ const faqCategories = [
   },
   {
     id: 'shipping', label: 'Shipping', Icon: TruckIcon,
-    color: '#f97316', bg: '#fff7ed', border: '#fed7aa', ring: 'rgba(249,115,22,0.12)',
+    color: '#bd2c61', bg: '#fff5f7', border: '#fad0dc', ring: 'rgba(214,56,111,0.12)',
     iconAnim: { animate: { x: [0, 4, 0, -2, 0] }, transition: { duration: 2.5, repeat: Infinity, ease: 'easeInOut' as const, repeatDelay: 1.5 } },
     questions: [
       { q: 'How long does delivery take?', a: 'Tamil Nadu: 2–3 days. South India: 2–5 days. North India: 5–8 days. Remote areas: 3–8 days. J&K / North East: 7–14 business days.' },
@@ -43,7 +44,7 @@ const faqCategories = [
   },
   {
     id: 'returns', label: 'Returns', Icon: ArrowPathIcon,
-    color: '#8b5cf6', bg: '#f5f3ff', border: '#ddd6fe', ring: 'rgba(139,92,246,0.12)',
+    color: '#962a52', bg: '#fff5f7', border: '#fad0dc', ring: 'rgba(214,56,111,0.12)',
     iconAnim: { animate: { rotate: [0, 360] }, transition: { duration: 3, repeat: Infinity, ease: [0.4, 0, 0.2, 1] as [number, number, number, number] } },
     questions: [
       { q: 'What is your return policy?', a: 'We do not accept returns or exchanges. However, if you receive a damaged item, please share an unboxing video with our WhatsApp (+91 9003828556) or email within 24 hours of delivery.' },
@@ -53,8 +54,8 @@ const faqCategories = [
     ],
   },
   {
-    id: 'products', label: 'Products', Icon: SparklesIcon,
-    color: '#ec4899', bg: '#fdf2f8', border: '#fbcfe8', ring: 'rgba(236,72,153,0.12)',
+    id: 'products', label: 'Products', Icon: HangerIcon,
+    color: '#d6386f', bg: '#fff5f7', border: '#fad0dc', ring: 'rgba(214,56,111,0.12)',
     iconAnim: { animate: { scale: [1, 1.2, 1], rotate: [0, 15, -15, 0] }, transition: { duration: 2.5, repeat: Infinity, ease: 'easeInOut' as const, repeatDelay: 2.5 } },
     questions: [
       { q: 'How do I find my size?', a: 'Every product page has a size guide with measurements in centimetres. When in doubt, size up — Korean styles tend to run slim.' },
@@ -65,7 +66,7 @@ const faqCategories = [
   },
   {
     id: 'payment', label: 'Payment', Icon: CreditCardIcon,
-    color: '#0ea5e9', bg: '#f0f9ff', border: '#bae6fd', ring: 'rgba(14,165,233,0.12)',
+    color: '#9e2553', bg: '#fff5f7', border: '#fad0dc', ring: 'rgba(214,56,111,0.12)',
     iconAnim: { animate: { rotateY: [0, 180, 360] }, transition: { duration: 4, repeat: Infinity, ease: 'easeInOut' as const, repeatDelay: 2 } },
     questions: [
       { q: 'What payment methods do you accept?', a: 'We accept all major methods via Razorpay — UPI (PhonePe, Google Pay, Paytm), credit/debit cards, net banking, and EMI on select banks.' },
@@ -88,72 +89,32 @@ export default function FAQPage() {
   const cat = faqCategories.find(c => c.id === activeCategory)!;
 
   return (
-    <div className="min-h-screen bg-slate-50 page-enter">
+    <div className="min-h-screen bg-rose-50/50 page-enter">
 
       {/* ── HERO ── */}
-      <section className="relative bg-white overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <motion.div className="absolute -top-20 -right-20 w-96 h-96 rounded-full blur-3xl opacity-[0.12]"
-            style={{ background: 'radial-gradient(circle, #f43f5e, transparent 70%)' }}
-            animate={{ scale: [1, 1.18, 1] }} transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }} />
-          <motion.div className="absolute -bottom-16 -left-16 w-80 h-80 rounded-full blur-3xl opacity-[0.08]"
-            style={{ background: 'radial-gradient(circle, #8b5cf6, transparent 70%)' }}
-            animate={{ scale: [1, 1.22, 1] }} transition={{ duration: 13, repeat: Infinity, ease: 'easeInOut', delay: 3 }} />
-          <motion.div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full blur-3xl opacity-[0.04]"
-            style={{ background: 'radial-gradient(circle, #0ea5e9, transparent 70%)' }}
-            animate={{ scale: [1, 1.1, 1] }} transition={{ duration: 15, repeat: Infinity, ease: 'easeInOut', delay: 6 }} />
-        </div>
-
-        <div className="relative max-w-4xl mx-auto px-4 pt-20 pb-16 sm:pt-28 sm:pb-20 text-center">
-          <motion.div
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-100 mb-7"
-            initial={{ opacity: 0, y: -18, scale: 0.84 }} animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ ...spring, delay: 0.05 }}>
-            <motion.div animate={{ rotate: [0, -12, 12, -6, 0] }} transition={{ duration: 4, repeat: Infinity, repeatDelay: 2 }}>
-              <QuestionMarkCircleIcon className="w-4 h-4 text-rose-500" />
-            </motion.div>
-            <span className="text-rose-600 text-xs font-bold tracking-[0.18em] uppercase">Help Centre</span>
-          </motion.div>
-
-          <motion.h1
-            className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 leading-[1.05] mb-4"
-            initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ ...ease, delay: 0.1 }}>
-            Got a question?{' '}
-            <motion.span
-              className="block mt-1 bg-gradient-to-r from-rose-500 via-violet-500 to-sky-500 bg-clip-text text-transparent"
-              style={{ backgroundSize: '200% auto' }}
-              animate={{ backgroundPosition: ['0% center', '100% center', '0% center'] }}
-              transition={{ duration: 6, repeat: Infinity, ease: 'linear' }}>
-              We have answers.
-            </motion.span>
-          </motion.h1>
-
-          <motion.p
-            className="text-slate-500 text-base sm:text-lg max-w-sm mx-auto leading-relaxed mb-10"
-            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ ...ease, delay: 0.18 }}>
-            Browse topics to quickly find answers about orders, shipping, returns, and more.
-          </motion.p>
-
-          <motion.div
-            className="flex flex-wrap justify-center gap-4"
+      <PageHero
+        center
+        eyebrow="Help Centre"
+        title="Got a question? We have answers."
+        crumbs={[{ label: 'Home', href: '/' }, { label: 'FAQ' }]}
+        sub="Browse topics to find answers about orders, shipping, returns and more."
+      >
+        <motion.div
+            className="mt-7 flex flex-wrap justify-center gap-3"
             variants={stagger(0.08, 0.28)} initial="hidden" animate="show">
             {stats.map(s => (
               <motion.div key={s.label} variants={scaleIn} transition={spring}
-                className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-slate-50 border border-slate-100">
+                className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-white/80 border border-rose-100">
                 <s.icon className="w-4 h-4 text-rose-400 flex-shrink-0" />
-                <span className="text-slate-700 text-sm font-bold">{s.value}</span>
-                <span className="text-slate-400 text-xs">{s.label}</span>
+                <span className="text-ink/80 text-sm font-bold">{s.value}</span>
+                <span className="text-ink/45 text-xs">{s.label}</span>
               </motion.div>
             ))}
           </motion.div>
-        </div>
-        <div className="absolute bottom-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
-      </section>
+      </PageHero>
 
       {/* ── STICKY TABS ── */}
-      <div className="sticky top-0 z-30 bg-white/90 backdrop-blur-xl border-b border-slate-100/80 shadow-[0_2px_16px_rgba(0,0,0,0.04)]">
+      <div className="sticky top-24 z-30 bg-white/90 backdrop-blur-xl border-b border-rose-100/80 shadow-[0_2px_16px_rgba(0,0,0,0.04)]">
         <div className="max-w-4xl mx-auto px-2 sm:px-4 overflow-x-auto hide-scrollbar">
           <motion.div
             className="flex gap-1 sm:gap-1.5 py-2.5 sm:py-3 w-max sm:w-auto sm:justify-center mx-auto"
@@ -224,8 +185,8 @@ export default function FAQPage() {
                 <cat.Icon className="w-5 h-5" />
               </motion.div>
               <div>
-                <h2 className="text-xl font-black text-slate-900">{cat.label}</h2>
-                <p className="text-xs text-slate-400 mt-0.5">{cat.questions.length} questions in this section</p>
+                <h2 className="text-xl font-serif font-semibold text-ink">{cat.label}</h2>
+                <p className="text-xs text-ink/45 mt-0.5">{cat.questions.length} questions in this section</p>
               </div>
             </div>
 
@@ -255,7 +216,7 @@ export default function FAQPage() {
                         animate={{ scale: isOpen ? 1.05 : 1 }} transition={spring}>
                         {i + 1}
                       </motion.div>
-                      <span className="flex-1 font-semibold text-slate-800 text-sm sm:text-[15px] leading-snug">
+                      <span className="flex-1 font-semibold text-ink text-sm sm:text-[15px] leading-snug">
                         {item.q}
                       </span>
                       <motion.div
@@ -277,7 +238,7 @@ export default function FAQPage() {
                           className="overflow-hidden">
                           <div className="px-5 pb-5 pt-0.5 border-t"
                             style={{ background: cat.bg, borderColor: cat.border }}>
-                            <p className="text-slate-600 text-sm leading-relaxed pt-3">{item.a}</p>
+                            <p className="text-ink/70 text-sm leading-relaxed pt-3">{item.a}</p>
                           </div>
                         </motion.div>
                       )}
@@ -291,17 +252,17 @@ export default function FAQPage() {
 
         {/* ── Divider ── */}
         <div className="my-14 flex items-center gap-4">
-          <div className="flex-1 h-px bg-slate-100" />
+          <div className="flex-1 h-px bg-rose-50" />
           <motion.div animate={{ rotate: 360 }} transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}>
             <SparklesIcon className="w-4 h-4 text-rose-300" />
           </motion.div>
-          <div className="flex-1 h-px bg-slate-100" />
+          <div className="flex-1 h-px bg-rose-50" />
         </div>
 
         {/* ── CTA ── */}
         <motion.div
           className="relative overflow-hidden rounded-3xl"
-          style={{ background: 'linear-gradient(135deg,#f43f5e 0%,#a855f7 60%,#0ea5e9 100%)' }}
+          style={{ background: 'linear-gradient(135deg,#d6386f 0%,#962a52 60%,#9e2553 100%)' }}
           initial={{ opacity: 0, y: 32 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-40px' }}
@@ -320,7 +281,7 @@ export default function FAQPage() {
               animate={{ rotate: [0, -8, 8, -4, 0] }} transition={{ duration: 4, repeat: Infinity, repeatDelay: 2 }}>
               <ChatBubbleLeftEllipsisIcon className="w-6 h-6 text-white" />
             </motion.div>
-            <h3 className="text-white font-black text-2xl sm:text-3xl mb-3">Still need help?</h3>
+            <h3 className="text-white font-serif font-semibold text-2xl sm:text-3xl mb-3">Still need help?</h3>
             <p className="text-white/75 text-sm mb-8 max-w-xs mx-auto leading-relaxed">
               Our support team is available <span className="font-bold text-white">Mon–Sat</span>. We typically reply within a few hours.
             </p>

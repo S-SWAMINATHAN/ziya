@@ -1,4 +1,5 @@
 'use client';
+import KineticText from '@/components/ui/KineticText';
 import { useState, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { useCart } from '@/context/CartContext';
@@ -17,7 +18,7 @@ import {
   ChevronUpDownIcon,
   CheckIcon,
   MagnifyingGlassIcon,
-} from '@heroicons/react/24/outline';
+} from '@/components/icons/hero';
 
 const ADDRESS_FIELDS = [
   { key: 'name',        label: 'Full Name',            placeholder: 'Your full name',      full: false },
@@ -259,8 +260,8 @@ function CheckoutContent() {
         transition={{ duration: 0.4 }}
         className="mb-8"
       >
-        <h1 className="text-3xl font-bold text-gray-900 font-serif">Checkout</h1>
-        <p className="text-sm text-gray-500 mt-1">Fill in your details and choose a payment method</p>
+        <h1 className="text-3xl font-semibold text-ink font-serif"><KineticText text="Checkout" /></h1>
+        <p className="text-sm text-ink/60 mt-1">Fill in your details and choose a payment method</p>
       </motion.div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
@@ -272,14 +273,14 @@ function CheckoutContent() {
           transition={{ duration: 0.4, delay: 0.05 }}
         >
           {/* Address Form */}
-          <div className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-100 shadow-sm">
+          <div className="bg-white rounded-2xl p-6 sm:p-8 border border-rose-100 shadow-sm">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-9 h-9 rounded-full bg-gradient-to-br from-rose-400 to-pink-500 flex items-center justify-center shadow-sm shadow-rose-200">
                 <MapPinIcon className="w-4.5 h-4.5 text-white w-5 h-5" />
               </div>
               <div>
-                <h2 className="font-bold text-gray-800 text-lg leading-tight">Shipping Address</h2>
-                <p className="text-xs text-gray-400">We&apos;ll deliver your order here</p>
+                <h2 className="font-bold text-ink text-lg leading-tight">Shipping Address</h2>
+                <p className="text-xs text-ink/45">We&apos;ll deliver your order here</p>
               </div>
             </div>
 
@@ -323,17 +324,17 @@ function CheckoutContent() {
                               toast.success('Address filled');
                               axios.put('/api/auth/me', { defaultAddress: i }).catch(() => {});
                             }}
-                            className="text-left p-3 rounded-xl border-2 border-gray-100 hover:border-rose-300 hover:bg-rose-50/50 transition-all"
+                            className="text-left p-3 rounded-xl border-2 border-rose-100 hover:border-rose-300 hover:bg-rose-50/50 transition-all"
                             initial={{ opacity: 0, y: 6 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: i * 0.05 }}
                             whileHover={{ scale: 1.01 }}
                             whileTap={{ scale: 0.98 }}
                           >
-                            <p className="text-xs font-semibold text-gray-800 line-clamp-1">
+                            <p className="text-xs font-semibold text-ink line-clamp-1">
                               {addr.doorNumber}{addr.streetName ? `, ${addr.streetName}` : ''}
                             </p>
-                            <p className="text-[11px] text-gray-400 mt-0.5 line-clamp-1">
+                            <p className="text-[11px] text-ink/45 mt-0.5 line-clamp-1">
                               {[addr.city, addr.state, addr.pincode].filter(Boolean).join(', ')}
                             </p>
                             {addr.phone && (
@@ -357,7 +358,7 @@ function CheckoutContent() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.08 + i * 0.05, duration: 0.3 }}
                 >
-                  <label className="text-xs font-semibold text-gray-600 mb-1.5 block">
+                  <label className="text-xs font-semibold text-ink/70 mb-1.5 block">
                     {field.label}
                     {field.key !== 'landmark' && <span className="text-rose-400 ml-0.5">*</span>}
                   </label>
@@ -370,13 +371,13 @@ function CheckoutContent() {
                         className={`w-full px-4 py-3 border rounded-xl text-sm text-left transition-all flex items-center justify-between ${
                           stateDropdownOpen
                             ? 'border-rose-300 ring-2 ring-rose-100'
-                            : 'border-gray-200 hover:border-gray-300'
+                            : 'border-rose-100 hover:border-gray-300'
                         }`}
                       >
-                        <span className={address.state ? 'text-gray-900' : 'text-gray-300'}>
+                        <span className={address.state ? 'text-ink' : 'text-ink/30'}>
                           {address.state || 'Select State'}
                         </span>
-                        <ChevronUpDownIcon className={`w-4 h-4 transition-colors ${stateDropdownOpen ? 'text-rose-400' : 'text-gray-400'}`} />
+                        <ChevronUpDownIcon className={`w-4 h-4 transition-colors ${stateDropdownOpen ? 'text-rose-400' : 'text-ink/45'}`} />
                       </button>
 
                       <AnimatePresence>
@@ -386,24 +387,24 @@ function CheckoutContent() {
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: -8, scale: 0.98 }}
                             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                            className="absolute z-50 mt-1.5 w-full bg-white border border-gray-200 rounded-xl shadow-xl shadow-gray-200/50 overflow-hidden"
+                            className="absolute z-50 mt-1.5 w-full bg-white border border-rose-100 rounded-xl shadow-xl shadow-gray-200/50 overflow-hidden"
                           >
-                            <div className="p-2 border-b border-gray-100">
+                            <div className="p-2 border-b border-rose-100">
                               <div className="relative">
-                                <MagnifyingGlassIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400" />
+                                <MagnifyingGlassIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-ink/45" />
                                 <input
                                   ref={stateSearchRef}
                                   type="text"
                                   value={stateSearch}
                                   onChange={(e) => setStateSearch(e.target.value)}
                                   placeholder="Search state..."
-                                  className="w-full pl-8 pr-3 py-2 text-sm bg-gray-50 border border-gray-100 rounded-lg focus:outline-none focus:border-rose-300 focus:bg-white transition-all placeholder:text-gray-400"
+                                  className="w-full pl-8 pr-3 py-2 text-sm bg-rose-50/50 border border-rose-100 rounded-lg focus:outline-none focus:border-rose-300 focus:bg-white transition-all placeholder:text-ink/45"
                                 />
                               </div>
                             </div>
                             <div className="max-h-52 overflow-y-auto overscroll-contain">
                               {filteredStates.length === 0 ? (
-                                <p className="px-4 py-3 text-sm text-gray-400 text-center">No states found</p>
+                                <p className="px-4 py-3 text-sm text-ink/45 text-center">No states found</p>
                               ) : (
                                 filteredStates.map((s) => (
                                   <button
@@ -417,7 +418,7 @@ function CheckoutContent() {
                                     className={`w-full text-left px-4 py-2.5 text-sm transition-colors flex items-center gap-2 ${
                                       address.state === s
                                         ? 'bg-rose-50 text-rose-600 font-medium'
-                                        : 'text-gray-700 hover:bg-gray-50'
+                                        : 'text-ink/80 hover:bg-rose-50/50'
                                     }`}
                                   >
                                     <span className="flex-1">{s}</span>
@@ -443,7 +444,7 @@ function CheckoutContent() {
                       value={address[field.key as keyof typeof address]}
                       onChange={(e) => setAddress({ ...address, [field.key]: e.target.value })}
                       placeholder={field.placeholder}
-                      className="w-full px-4 py-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-rose-300 focus:ring-2 focus:ring-rose-100 transition-all placeholder:text-gray-300"
+                      className="w-full px-4 py-3 border border-rose-100 rounded-xl text-sm focus:outline-none focus:border-rose-300 focus:ring-2 focus:ring-rose-100 transition-all placeholder:text-ink/30"
                     />
                   )}
                 </motion.div>
@@ -453,7 +454,7 @@ function CheckoutContent() {
 
           {/* Payment Method Selection */}
           <motion.div
-            className="bg-white rounded-2xl p-6 sm:p-8 border border-gray-100 shadow-sm"
+            className="bg-white rounded-2xl p-6 sm:p-8 border border-rose-100 shadow-sm"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3, duration: 0.35 }}
@@ -463,8 +464,8 @@ function CheckoutContent() {
                 <CreditCardIcon className="w-5 h-5 text-white" />
               </div>
               <div>
-                <h2 className="font-bold text-gray-800 text-lg leading-tight">Payment Method</h2>
-                <p className="text-xs text-gray-400">Choose how you&apos;d like to pay</p>
+                <h2 className="font-bold text-ink text-lg leading-tight">Payment Method</h2>
+                <p className="text-xs text-ink/45">Choose how you&apos;d like to pay</p>
               </div>
             </div>
 
@@ -474,7 +475,7 @@ function CheckoutContent() {
                 className={`flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer transition-all ${
                   paymentMethod === 'razorpay'
                     ? 'border-rose-400 bg-rose-50/50 shadow-sm shadow-rose-100'
-                    : 'border-gray-100 hover:border-gray-200 bg-white'
+                    : 'border-rose-100 hover:border-rose-100 bg-white'
                 }`}
               >
                 <input
@@ -500,9 +501,9 @@ function CheckoutContent() {
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
                     <CreditCardIcon className="w-4.5 h-4.5 text-indigo-500 w-5 h-5" />
-                    <span className="font-semibold text-gray-800 text-sm">Pay Online</span>
+                    <span className="font-semibold text-ink text-sm">Pay Online</span>
                   </div>
-                  <p className="text-xs text-gray-500 mt-0.5 ml-7">
+                  <p className="text-xs text-ink/60 mt-0.5 ml-7">
                     UPI, Cards, Net Banking, Wallets
                   </p>
                 </div>
@@ -518,7 +519,7 @@ function CheckoutContent() {
                   className={`flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer transition-all ${
                     paymentMethod === 'cod'
                       ? 'border-rose-400 bg-rose-50/50 shadow-sm shadow-rose-100'
-                      : 'border-gray-100 hover:border-gray-200 bg-white'
+                      : 'border-rose-100 hover:border-rose-100 bg-white'
                   }`}
                 >
                   <input
@@ -544,24 +545,24 @@ function CheckoutContent() {
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
                       <BanknotesIcon className="w-4.5 h-4.5 text-emerald-500 w-5 h-5" />
-                      <span className="font-semibold text-gray-800 text-sm">Cash on Delivery</span>
+                      <span className="font-semibold text-ink text-sm">Cash on Delivery</span>
                     </div>
-                    <p className="text-xs text-gray-500 mt-0.5 ml-7">
+                    <p className="text-xs text-ink/60 mt-0.5 ml-7">
                       Pay when your order arrives
                     </p>
                   </div>
                 </label>
               )}
               {!codLoading && !codEnabled && (
-                <div className="flex items-center gap-4 p-4 rounded-xl border-2 border-gray-100 bg-gray-50 opacity-60">
+                <div className="flex items-center gap-4 p-4 rounded-xl border-2 border-rose-100 bg-rose-50/50 opacity-60">
                   <div className="w-5 h-5 rounded-full border-2 border-gray-300 shrink-0" />
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
-                      <BanknotesIcon className="w-5 h-5 text-gray-400" />
-                      <span className="font-semibold text-gray-500 text-sm">Cash on Delivery</span>
+                      <BanknotesIcon className="w-5 h-5 text-ink/45" />
+                      <span className="font-semibold text-ink/60 text-sm">Cash on Delivery</span>
                       <span className="text-[10px] font-bold text-red-500 bg-red-50 px-2 py-0.5 rounded-full uppercase">Unavailable</span>
                     </div>
-                    <p className="text-xs text-gray-400 mt-0.5 ml-7">
+                    <p className="text-xs text-ink/45 mt-0.5 ml-7">
                       COD is currently not available. Please pay online.
                     </p>
                   </div>
@@ -622,12 +623,12 @@ function CheckoutContent() {
 
         {/* ── Right: Order Summary ─────────────────────────────── */}
         <motion.div
-          className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm h-fit lg:sticky lg:top-20"
+          className="bg-white rounded-2xl p-5 border border-rose-100 shadow-sm h-fit lg:sticky lg:top-28"
           initial={{ opacity: 0, x: 20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
         >
-          <h3 className="font-bold text-gray-900 mb-4 text-lg">Order Summary</h3>
+          <h3 className="font-bold text-ink mb-4 text-lg">Order Summary</h3>
 
           {/* Promo code */}
           <div className="mb-4">
@@ -674,7 +675,7 @@ function CheckoutContent() {
                       }}
                       onKeyDown={(e) => e.key === 'Enter' && applyPromo()}
                       placeholder="Promo / Coupon code"
-                      className="flex-1 px-3 py-2 border border-gray-200 rounded-xl text-xs font-mono uppercase focus:outline-none focus:border-rose-300 focus:ring-2 focus:ring-rose-100 transition-all"
+                      className="flex-1 px-3 py-2 border border-rose-100 rounded-xl text-xs font-mono uppercase focus:outline-none focus:border-rose-300 focus:ring-2 focus:ring-rose-100 transition-all"
                     />
                     <motion.button
                       type="button"
@@ -710,9 +711,9 @@ function CheckoutContent() {
                   className="w-12 h-14 object-cover rounded-lg flex-shrink-0"
                 />
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-medium text-gray-700 line-clamp-2">{item.name}</p>
-                  {item.size && <p className="text-xs text-gray-400">Size: {item.size}</p>}
-                  <p className="text-xs font-bold text-gray-800 mt-0.5">
+                  <p className="text-xs font-medium text-ink/80 line-clamp-2">{item.name}</p>
+                  {item.size && <p className="text-xs text-ink/45">Size: {item.size}</p>}
+                  <p className="text-xs font-bold text-ink mt-0.5">
                     ₹{(item.price * item.quantity).toLocaleString()} × {item.quantity}
                   </p>
                 </div>
@@ -721,28 +722,28 @@ function CheckoutContent() {
           </div>
 
           {/* Totals */}
-          <div className="border-t border-gray-100 pt-3 space-y-2 text-sm">
-            <div className="flex justify-between text-gray-600">
+          <div className="border-t border-rose-100 pt-3 space-y-2 text-sm">
+            <div className="flex justify-between text-ink/70">
               <span>Subtotal</span>
               <span>₹{subtotal.toLocaleString()}</span>
             </div>
             {gst > 0 && (
               <>
-                <div className="flex justify-between text-gray-500 text-xs">
+                <div className="flex justify-between text-ink/60 text-xs">
                   <span>CGST</span>
                   <span>₹{cgst.toLocaleString()}</span>
                 </div>
-                <div className="flex justify-between text-gray-500 text-xs">
+                <div className="flex justify-between text-ink/60 text-xs">
                   <span>SGST</span>
                   <span>₹{sgst.toLocaleString()}</span>
                 </div>
-                <div className="flex justify-between text-gray-600">
+                <div className="flex justify-between text-ink/70">
                   <span>GST</span>
                   <span>₹{gst.toLocaleString()}</span>
                 </div>
               </>
             )}
-            <div className="flex justify-between text-gray-600">
+            <div className="flex justify-between text-ink/70">
               <span>Shipping</span>
               <span className={shippingCost === 0 ? 'text-emerald-500 font-medium' : ''}>
                 {shippingCost === 0 ? 'FREE' : `₹${shippingCost}`}
@@ -754,7 +755,7 @@ function CheckoutContent() {
                 <span>-₹{discount.toLocaleString()}</span>
               </div>
             )}
-            <div className="flex justify-between font-bold text-gray-900 text-base border-t border-gray-100 pt-2">
+            <div className="flex justify-between font-bold text-ink text-base border-t border-rose-100 pt-2">
               <span>Total</span>
               <span>₹{total.toLocaleString()}</span>
             </div>

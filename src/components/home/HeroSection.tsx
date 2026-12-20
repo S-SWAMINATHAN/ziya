@@ -1,164 +1,167 @@
 'use client';
 import Link from 'next/link';
-import { FireIcon, TruckIcon } from '@heroicons/react/24/solid';
-import { motion, type Variants } from 'framer-motion';
-import { EASE_SMOOTH, EASE_SPRING } from '@/lib/easing';
+import Image from 'next/image';
+import { IconArrowRight, IconTrend, IconHanger, IconHeartChat, IconParcel, IconPetalLock } from '@/components/icons/ZiyaIcons';
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform, type Variants } from 'framer-motion';
+import { EASE_SMOOTH } from '@/lib/easing';
+import { BlossomBranch, FallingPetals } from '@/components/Blossoms';
+import KineticText, { UnveilText } from '@/components/ui/KineticText';
 
-const heroText: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
-};
-
-const line: Variants = {
-  hidden: { opacity: 0, y: 22 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE_SMOOTH } },
-};
-
-const imageVariant: Variants = {
-  hidden: { opacity: 0, scale: 0.92, x: 30 },
-  show: { opacity: 1, scale: 1, x: 0, transition: { duration: 0.75, ease: EASE_SMOOTH } },
-};
-
-const badgeFloat: Variants = {
-  hidden: { opacity: 0, scale: 0.85 },
-  show: { opacity: 1, scale: 1, transition: { duration: 0.55, ease: EASE_SPRING } },
-};
+const trust = [
+  { icon: IconParcel, title: 'Free Shipping', sub: 'On orders above ₹999' },
+  { icon: IconHeartChat, title: 'Easy Support', sub: "We're here to help" },
+  { icon: IconPetalLock, title: 'Secure Checkout', sub: 'Shop with confidence' },
+];
 
 export default function HeroSection() {
+  const reduce = useReducedMotion();
+  // Editorial parallax: the two headline lines drift apart as the hero scrolls away.
+  const heroRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
+  const driftL = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, -70]);
+  const driftR = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, 70]);
+  // One orchestrated load: pill, eyebrow unveil, headline set glyph by glyph, swash, then copy and actions.
+  const rise: Variants = {
+    hidden: { opacity: 0, y: reduce ? 0 : 18 },
+    show: (delay: number = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.8, ease: EASE_SMOOTH, delay } }),
+  };
+
   return (
-    <section className="hero-section relative w-full bg-gradient-to-br from-rose-50 via-pink-50/40 to-white">
-      {/* Soft background blobs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-0 right-0 w-3/4 h-full bg-gradient-to-l from-rose-100/30 to-transparent" />
-        <div className="absolute bottom-0 left-0 w-1/2 h-1/2 bg-gradient-to-tr from-pink-100/20 to-transparent" />
-      </div>
+    <>
+      <section ref={heroRef} className="relative overflow-hidden bg-[linear-gradient(100deg,#fff7f9_0%,#fdeef2_45%,#f9dfe7_100%)]">
+        <BlossomBranch className="absolute -left-8 -top-8 w-24 opacity-90 sm:-left-10 sm:-top-10 sm:w-44" />
+        <BlossomBranch className="absolute -right-4 -bottom-6 w-44 sm:w-64 rotate-180 opacity-90 hidden md:block" />
+        <FallingPetals />
 
-      <div className="relative max-w-7xl mx-auto px-5 sm:px-10 lg:px-16 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center w-full pt-10 pb-12 lg:pt-14 lg:pb-14">
-
-          {/* Left — Key text */}
+        <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-8 sm:gap-10 sm:px-8 sm:pt-10 lg:grid-cols-[1.05fr_1fr] lg:pb-24 lg:pt-12">
+          {/* Copy */}
           <motion.div
-            className="order-2 lg:order-1 text-center lg:text-left"
-            variants={heroText}
+            className="order-2 text-center lg:order-1 lg:text-left"
             initial="hidden"
             animate="show"
           >
-            <motion.span variants={line} className="inline-block bg-rose-400 text-white text-xs font-semibold px-4 py-1.5 rounded-full mb-5 tracking-widest uppercase shadow-md shadow-rose-300/30">
-              New Collection
+            <motion.span variants={rise} custom={0} className="inline-block rounded-full bg-rose-500 px-3.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-white">
+              New collection
             </motion.span>
-            <motion.p variants={line} className="text-rose-400 text-xs sm:text-sm tracking-[0.4em] uppercase mb-3 font-medium">
-              Curated Elegance
+            <p className="mt-5 text-xs font-medium uppercase tracking-[0.42em] text-ink/80">
+              <UnveilText delay={0.15}>Curated elegance</UnveilText>
+            </p>
+            <h1 className="mt-3 font-serif text-[clamp(2.4rem,11.5vw,3.75rem)] font-bold leading-[1.04] text-ink sm:text-6xl xl:text-[5.2rem]">
+              <motion.span className="block" style={{ x: driftL }}>
+                <KineticText text="Indo Korean" variant="luxe" delay={0.25} />
+              </motion.span>
+              <motion.span className="relative inline-block text-rose-500" style={{ x: driftR }}>
+                <KineticText text="Fashion" variant="luxe" delay={0.55} />
+                <motion.svg
+                  viewBox="0 0 200 18"
+                  preserveAspectRatio="none"
+                  className="absolute -bottom-1 left-[2%] h-3 w-[96%] text-rose-300 sm:-bottom-2 sm:h-4"
+                  aria-hidden="true"
+                >
+                  <motion.path
+                    d="M3 12C48 5 118 2 197 8"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="3.5"
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 1 }}
+                    transition={{ duration: 1.1, ease: EASE_SMOOTH, delay: 1.45 }}
+                  />
+                </motion.svg>
+              </motion.span>
+            </h1>
+            <motion.p variants={rise} custom={1.25} className="mx-auto mt-6 max-w-md text-[15px] leading-relaxed text-ink/75 lg:mx-0">
+              Discover timeless pieces inspired by the streets of Seoul, curated with love for the modern woman.
             </motion.p>
-            <motion.h1 variants={line} className="text-4xl sm:text-5xl md:text-6xl font-bold text-gray-900 leading-tight mb-5 font-serif">
-              Indo Korean<br />
-              <span className="text-rose-400">Fashion</span>
-            </motion.h1>
-            <motion.p variants={line} className="text-gray-500 text-sm sm:text-base mb-8 leading-relaxed max-w-md mx-auto lg:mx-0">
-              Discover timeless pieces inspired by the streets of Seoul — curated with love for the modern woman.
-            </motion.p>
-            <motion.div variants={line} className="flex flex-wrap gap-3 justify-center lg:justify-start mb-6 lg:mb-10">
+            <motion.div variants={rise} custom={1.4} className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
               <Link
                 href="/products"
-                className="group relative inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-rose-400 to-pink-500 text-white font-bold text-sm tracking-wide shadow-lg shadow-rose-400/35 hover:shadow-xl hover:shadow-rose-400/40 hover:scale-105 active:scale-95 transition-all overflow-hidden"
+                className="group inline-flex items-center gap-2 rounded-full bg-rose-500 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-rose-500/25 transition-[background-color,transform] duration-150 hover:bg-rose-600 active:scale-[0.97]"
               >
-                <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-                <span className="text-base leading-none">✦</span>
+                <IconHanger className="h-5 w-5" />
                 Explore Collection
+                <IconArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
               <Link
-                href="/products"
-                className="inline-flex items-center gap-2 px-7 py-3.5 bg-white text-gray-700 font-semibold rounded-full hover:bg-rose-50 hover:text-rose-500 active:scale-95 transition-all border border-gray-200 text-sm tracking-wide shadow-sm"
+                href="/products?new=true"
+                className="inline-flex items-center rounded-full border border-ink/25 bg-white/70 px-7 py-3.5 text-sm font-semibold text-ink transition hover:border-rose-400 hover:text-rose-600"
               >
                 View All
-                <span className="text-xs opacity-50">→</span>
               </Link>
             </motion.div>
           </motion.div>
 
-          {/* Right — Image */}
+          {/* Portrait */}
           <motion.div
-            className="order-1 lg:order-2 relative flex justify-center lg:justify-end"
-            variants={imageVariant}
-            initial="hidden"
-            animate="show"
+            className="relative order-1 mx-auto w-[74%] max-w-[320px] sm:max-w-[400px] lg:order-2 lg:w-full lg:max-w-[480px]"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.4 }}
           >
-            <div className="relative w-full mx-6 sm:mx-0 sm:w-80 lg:w-[380px] xl:w-[420px]">
-              <div className="absolute -inset-6 rounded-full bg-rose-200/40 blur-3xl" />
-              <div className="absolute -inset-2 rounded-[55%_45%_50%_50%/45%_55%_45%_55%] bg-pink-100/60 blur-2xl" />
-
-              <div className="hero-image-wrapper relative w-full shadow-2xl shadow-rose-300/40">
-                <img
-                  src="/homepage-image.jpg"
-                  alt="Korean fashion dresses collection – Ziyakart, Chennai Tamil Nadu"
-                  className="hero-image relative w-full"
-                />
-                <div className="hero-cloud-overlay absolute inset-0 pointer-events-none" />
-              </div>
-
-              {/* Free Shipping badge — liquid glass card */}
-              <div className="absolute -bottom-6 -left-2 sm:-left-8 badge-pulse-bottom">
-                <motion.div
-                  variants={badgeFloat}
-                  initial="hidden"
-                  animate="show"
-                  transition={{ delay: 0.7 }}
-                  className="shipping-glass-card"
-                >
-                  <div className="glass-sweep" />
-                  <div className="delivery-orb">
-                    <TruckIcon className="truck-icon w-4 h-4 sm:w-6 sm:h-6 text-white relative z-10" />
-                    <div className="delivery-road">
-                      <div className="road-dashes">
-                        {[0,1,2,3,4,5,6,7].map(i => <div key={i} className="road-dash" />)}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="shipping-glass-texts">
-                    <span className="shipping-free-label">FREE</span>
-                    <div className="shipping-detail-row">
-                      <span className="shipping-on-label">SHIPPING on</span>
-                      <span className="shipping-amt-pill">₹999+</span>
-                    </div>
-                  </div>
-                  <div className="shipping-check-glass">✓</div>
-                </motion.div>
-              </div>
-
-              {/* Trending badge — aurora glass pill (horizontal) */}
-              <div className="absolute -top-5 right-0 sm:-right-4 badge-pulse-top">
-                <motion.div
-                  variants={badgeFloat}
-                  initial="hidden"
-                  animate="show"
-                  transition={{ delay: 0.85 }}
-                >
-                  <div className="trending-pill-ring">
-                    <div className="trending-pill-glass">
-                      <div className="trending-pill-aurora" />
-                      <div className="trending-pill-shine" />
-                      <div className="trending-fire-orb">
-                        <FireIcon className="flame-icon w-4 h-4 sm:w-5 sm:h-5 text-rose-500 relative z-10" />
-                        <div className="orbit-spark orbit-spark-a" />
-                        <div className="orbit-spark orbit-spark-b" />
-                      </div>
-                      <div className="trending-pill-texts">
-                        <span className="trending-pill-label">TRENDING</span>
-                        <div className="trending-pill-sub">
-                          <span className="trending-pill-now">NOW</span>
-                        </div>
-                      </div>
-                      <div className="trending-live-ring">
-                        <div className="trending-live-core" />
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              </div>
-            </div>
+            <div className="absolute -inset-3 rounded-full border border-white/80" aria-hidden="true" />
+            <motion.div
+              className="relative aspect-square overflow-hidden rounded-full bg-rose-100 ring-[10px] ring-white/50 shadow-[0_30px_80px_-30px_rgba(170,40,87,0.45)]"
+              initial={{ clipPath: 'circle(0% at 50% 50%)' }}
+              animate={{ clipPath: 'circle(71% at 50% 50%)' }}
+              transition={{ duration: 1.4, ease: EASE_SMOOTH, delay: 0.1 }}
+            >
+              <motion.div
+                className="absolute inset-0"
+                initial={{ scale: reduce ? 1 : 1.18 }}
+                animate={{ scale: 1 }}
+                transition={{ duration: 2.2, ease: EASE_SMOOTH, delay: 0.1 }}
+              >
+              <Image
+                src="/homepage-image.jpg"
+                alt="Three women wearing Indo-Korean fashion from Ziyakart"
+                fill
+                priority
+                sizes="(max-width: 1024px) 82vw, 480px"
+                className="object-cover"
+              />
+              </motion.div>
+            </motion.div>
+            <motion.div
+              className="absolute -bottom-5 left-1/2 -translate-x-1/2 sm:bottom-auto sm:left-auto sm:right-0 sm:top-6 sm:translate-x-0"
+              initial={{ opacity: 0, scale: 0.9, y: -8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ type: 'spring', duration: 0.6, bounce: 0.3, delay: 0.7 }}
+            >
+            <Link href="/products?trending=true" className="group float-soft flex items-center gap-2 whitespace-nowrap rounded-full bg-white/95 py-1.5 pl-1.5 pr-4 sm:gap-2.5 sm:py-2 sm:pl-2 sm:pr-5 shadow-[0_12px_30px_-10px_rgba(170,40,87,0.35)] transition-shadow duration-200 hover:shadow-[0_16px_34px_-10px_rgba(170,40,87,0.5)]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-rose-500 text-white sm:h-9 sm:w-9">
+                <IconTrend draw className="h-5 w-5" />
+              </span>
+              <span className="leading-tight">
+                <span className="block text-[13px] font-bold tracking-wide text-ink">TRENDING</span>
+                <span className="block text-[10px] font-medium text-ink/60">NOW</span>
+              </span>
+            </Link>
+            </motion.div>
           </motion.div>
-
         </div>
+      </section>
+
+      {/* Trust strip, overlapping the hero edge */}
+      <div className="relative z-10 mx-auto -mt-9 max-w-5xl px-4 sm:px-8">
+        <motion.ul
+          className="grid grid-cols-3 divide-x divide-rose-200/70 rounded-2xl border border-rose-100 bg-white/90 py-3.5 shadow-[0_10px_30px_-18px_rgba(170,40,87,0.4)] backdrop-blur"
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: EASE_SMOOTH, delay: 0.45 }}
+        >
+          {trust.map(({ icon: Icon, title, sub }) => (
+            <li key={title} className="group flex cursor-default flex-col items-center justify-center gap-1.5 px-2 text-center sm:flex-row sm:gap-3 sm:text-left">
+              <Icon draw className="h-7 w-7 shrink-0 text-rose-500" />
+              <span className="leading-tight">
+                <span className="block text-[12px] font-semibold text-ink sm:text-[13px]">{title}</span>
+                <span className="hidden text-[11px] text-ink/60 sm:block">{sub}</span>
+              </span>
+            </li>
+          ))}
+        </motion.ul>
       </div>
-    </section>
+    </>
   );
 }

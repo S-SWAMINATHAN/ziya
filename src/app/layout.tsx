@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { Playfair_Display, DM_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { CartProvider } from "@/context/CartContext";
@@ -11,6 +12,9 @@ import Footer from "@/components/Footer";
 import MainWrapper from "@/components/MainWrapper";
 import MobileBottomNav from "@/components/MobileBottomNav";
 import { Toaster } from "react-hot-toast";
+
+const display = Playfair_Display({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const body = DM_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 const BASE_URL = "https://www.ziyakart.com";
 
@@ -155,7 +159,7 @@ const websiteJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="h-full" data-scroll-behavior="smooth">
+    <html lang="en" className={`h-full ${display.variable} ${body.variable}`} data-scroll-behavior="smooth">
       <head>
         <Script
           id="org-jsonld"
@@ -193,7 +197,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   style: {
                     borderRadius: "12px",
                     background: "#fff",
-                    color: "#1a1a2e",
+                    color: "#231d3f",
                     boxShadow: "0 4px 20px rgba(0,0,0,0.08)",
                   },
                 }}

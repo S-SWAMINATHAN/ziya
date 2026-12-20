@@ -1,5 +1,7 @@
 'use client';
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useId } from 'react';
+import Link from 'next/link';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useParams, useRouter } from 'next/navigation';
 import axios from 'axios';
 import { useCart } from '@/context/CartContext';
@@ -7,9 +9,10 @@ import { useAuth } from '@/context/AuthContext';
 import { useWishlist } from '@/context/WishlistContext';
 import { useRealtimeStock } from '@/hooks/useRealtimeStock';
 import toast from 'react-hot-toast';
-import { StarIcon, ShoppingBagIcon, HeartIcon, TruckIcon, ShieldCheckIcon, ChevronLeftIcon, ChevronRightIcon, BoltIcon, CheckIcon } from '@heroicons/react/24/outline';
-import { StarIcon as StarSolid, HeartIcon as HeartSolid } from '@heroicons/react/24/solid';
+import { IconStar, IconBag, IconHeart, IconParcel, IconPetalLock, IconArrowLeft, IconArrowRight, IconChevronDown, IconBagFast, IconCheck, IconHeartChat } from '@/components/icons/ZiyaIcons';
 import ProductCard from '@/components/ProductCard';
+import SectionTitle from '@/components/home/SectionTitle';
+import { EASE_SMOOTH } from '@/lib/easing';
 
 interface Product {
   _id: string;
@@ -44,6 +47,40 @@ interface Review {
   isVerifiedPurchase: boolean;
 }
 
+function Accordion({ title, defaultOpen = false, children }: { title: string; defaultOpen?: boolean; children: React.ReactNode }) {
+  const [open, setOpen] = useState(defaultOpen);
+  const id = useId();
+  return (
+    <div className="border-b border-rose-100">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={id}
+        onClick={() => setOpen((o) => !o)}
+        className="flex w-full items-center justify-between py-4 text-left text-sm font-semibold text-ink hover:text-rose-600"
+      >
+        {title}
+        <IconChevronDown className={`h-4 w-4 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+      </button>
+      <AnimatePresence initial={false}>
+        {open && (
+          <motion.div
+            id={id}
+            key="panel"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25, ease: EASE_SMOOTH }}
+            className="overflow-hidden"
+          >
+            <div className="pb-5">{children}</div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 export default function ProductDetailClient() {
   const { id } = useParams<{ id: string }>();
   const [product, setProduct] = useState<Product | null>(null);
@@ -62,7 +99,6 @@ export default function ProductDetailClient() {
   const [uploadingMedia, setUploadingMedia] = useState(false);
   const reviewMediaInputRef = useRef<HTMLInputElement>(null);
   const [submittingReview, setSubmittingReview] = useState(false);
-  const [tab, setTab] = useState<'description' | 'reviews'>('description');
 
   const { addItem, items: cartItems } = useCart();
   const { user } = useAuth();
@@ -137,7 +173,7 @@ export default function ProductDetailClient() {
       stock: liveStock,
       gstEnabled: product.gstEnabled ?? true,
     });
-    toast.success('Added to cart! 🛍️');
+    toast.success('Added to bag');
   };
 
   const handleBuyNow = () => {
@@ -236,21 +272,22 @@ export default function ProductDetailClient() {
     }
   };
 
+
   if (loading) return (
-    <div className="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 lg:grid-cols-2 gap-12">
-      <div className="aspect-square bg-gray-100 rounded-3xl animate-pulse" />
+    <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 py-12 sm:px-8 lg:grid-cols-2">
+      <div className="skeleton aspect-[4/5] rounded-3xl" />
       <div className="space-y-4">
-        {[1,2,3,4].map(i => <div key={i} className="h-6 bg-gray-100 rounded-xl animate-pulse" />)}
+        {[1, 2, 3, 4].map((i) => <div key={i} className="skeleton h-6 rounded-xl" />)}
       </div>
     </div>
   );
 
   if (!product) return (
-    <div className="min-h-[60vh] flex items-center justify-center">
+    <div className="flex min-h-[60vh] items-center justify-center">
       <div className="text-center">
-        <p className="text-4xl mb-3">😔</p>
-        <h2 className="text-xl font-semibold text-gray-700">Product not found</h2>
-        <a href="/products" className="mt-4 inline-block px-6 py-2 bg-rose-400 text-white rounded-full text-sm hover:bg-rose-500">Browse products</a>
+        <h2 className="font-serif text-2xl text-ink">We couldn&apos;t find that product</h2>
+        <p className="mt-2 text-sm text-ink/60">It may have sold out or been removed.</p>
+        <Link href="/products" className="mt-5 inline-block rounded-full bg-rose-500 px-6 py-2.5 text-sm font-semibold text-white hover:bg-rose-600">Browse products</Link>
       </div>
     </div>
   );
@@ -258,522 +295,400 @@ export default function ProductDetailClient() {
   const discount = product.discountPrice
     ? Math.round(((product.price - product.discountPrice) / product.price) * 100)
     : 0;
+  const imgCount = product.images.length;
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
       {/* Breadcrumb */}
-      <nav className="flex items-center gap-2 text-xs text-gray-400 mb-8">
-        <a href="/" className="hover:text-rose-400">Home</a>
-        <span>/</span>
-        <a href="/products" className="hover:text-rose-400">Products</a>
-        <span>/</span>
-        <a href={`/products?category=${product.category}`} className="hover:text-rose-400 capitalize">{product.category}</a>
-        <span>/</span>
-        <span className="text-gray-600 truncate max-w-[150px]">{product.name}</span>
+      <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-1.5 text-xs text-ink/55">
+        <Link href="/" className="hover:text-rose-600">Home</Link>
+        <span aria-hidden="true">/</span>
+        <Link href={`/products?category=${product.category}`} className="capitalize hover:text-rose-600">{product.category}</Link>
+        <span aria-hidden="true">/</span>
+        <span className="max-w-[180px] truncate text-ink/80">{product.name}</span>
       </nav>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 mb-16">
-        {/* Images */}
-        <div className="flex gap-4">
-          {/* Thumbnails */}
-          {product.images.length > 1 && (
-            <div className="hidden sm:flex flex-col gap-2 w-16 shrink-0">
+      <div className="mb-12 grid grid-cols-1 gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-14">
+        {/* Gallery */}
+        <motion.div
+          className="flex gap-3"
+          initial={{ opacity: 0, x: -16 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.5, ease: EASE_SMOOTH }}
+        >
+          {imgCount > 1 && (
+            <div className="hidden w-20 shrink-0 flex-col gap-3 sm:flex">
               {product.images.map((img, i) => (
                 <button
                   key={i}
+                  type="button"
+                  aria-label={`View image ${i + 1}`}
+                  aria-current={imgIdx === i}
                   onClick={() => setImgIdx(i)}
-                  className={`aspect-square rounded-xl overflow-hidden border-2 transition-colors ${
-                    imgIdx === i ? 'border-rose-400' : 'border-transparent'
-                  }`}
+                  className={`aspect-[4/5] overflow-hidden rounded-xl border-2 transition-colors ${imgIdx === i ? 'border-rose-500' : 'border-transparent opacity-80 hover:opacity-100'}`}
                 >
-                  <img src={img} alt="" className="w-full h-full object-cover" />
+                  <img src={img} alt="" className="h-full w-full object-cover" />
                 </button>
               ))}
             </div>
           )}
 
-          {/* Main image */}
-          <div className="flex-1 flex flex-col gap-3">
+          <div className="flex flex-1 flex-col gap-3">
             <div
-              className="aspect-square rounded-3xl overflow-hidden bg-gray-50 relative group"
+              className="group relative aspect-[4/5] overflow-hidden rounded-3xl bg-rose-50"
               onMouseEnter={() => setImgHovered(true)}
               onMouseLeave={() => setImgHovered(false)}
             >
-              {/* Crossfade image stack */}
               {product.images.map((src, i) => (
                 <img
                   key={src + i}
                   src={src}
-                  alt={product.name}
-                  className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out ${i === imgIdx ? 'opacity-100' : 'opacity-0'}`}
+                  alt={i === imgIdx ? product.name : ''}
+                  className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-out ${i === imgIdx ? 'opacity-100' : 'opacity-0'}`}
                 />
               ))}
-
-              {/* Liquid glass prev/next arrows */}
-              {product.images.length > 1 && (
-                <>
-                  <button
-                    type="button"
-                    aria-label="Previous image"
-                    onClick={() => setImgIdx((i) => (i - 1 + product.images.length) % product.images.length)}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full backdrop-blur-md bg-white/20 border border-white/40 shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-200 hover:bg-white/40 hover:scale-110 active:scale-95"
-                  >
-                    <ChevronLeftIcon className="w-5 h-5 text-white drop-shadow-sm" />
-                  </button>
-                  <button
-                    type="button"
-                    aria-label="Next image"
-                    onClick={() => setImgIdx((i) => (i + 1) % product.images.length)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 z-10 p-2 rounded-full backdrop-blur-md bg-white/20 border border-white/40 shadow-lg opacity-0 group-hover:opacity-100 transition-all duration-200 hover:bg-white/40 hover:scale-110 active:scale-95"
-                  >
-                    <ChevronRightIcon className="w-5 h-5 text-white drop-shadow-sm" />
-                  </button>
-                </>
-              )}
-
-              {/* Dot indicators */}
-              {product.images.length > 1 && (
-                <div className="absolute bottom-4 left-0 right-0 flex justify-center gap-1.5 pointer-events-none">
-                  {product.images.map((_, i) => (
-                    <span
-                      key={i}
-                      className={`rounded-full transition-all duration-300 ${i === imgIdx ? 'w-4 h-2 bg-white' : 'w-2 h-2 bg-white/50'}`}
-                    />
-                  ))}
-                </div>
-              )}
-
-              {discount > 0 && (
-                <span className="absolute top-4 left-4 z-10 bg-rose-400 text-white text-sm font-bold px-3 py-1 rounded-full">
-                  -{discount}%
-                </span>
-              )}
-              {product.isNew && (
-                <span className="absolute top-4 right-4 z-10 bg-emerald-400 text-white text-xs font-semibold px-2.5 py-1 rounded-full">New</span>
-              )}
-            </div>
-
-            {/* Mobile thumbnail strip */}
-            {product.images.length > 1 && (
-              <div className="flex sm:hidden gap-2 overflow-x-auto pb-1 scrollbar-none">
-                {product.images.map((img, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    title={`View image ${i + 1}`}
-                    onClick={() => setImgIdx(i)}
-                    className={`w-14 h-14 shrink-0 rounded-xl overflow-hidden border-2 transition-colors ${
-                      imgIdx === i ? 'border-rose-400' : 'border-transparent'
-                    }`}
-                  >
-                    <img src={img} alt="" className="w-full h-full object-cover" />
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Info */}
-        <div>
-          <p className="text-xs text-rose-400 uppercase tracking-widest font-medium mb-2 capitalize">{product.category}</p>
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 font-serif leading-tight mb-3">{product.name}</h1>
-
-          {/* Rating */}
-          <div className="flex items-center gap-2 mb-4">
-            <div className="flex gap-0.5">
-              {[1,2,3,4,5].map(s => (
-                <StarSolid key={s} className={`w-4 h-4 ${s <= Math.round(product.rating) ? 'text-amber-400' : 'text-gray-200'}`} />
-              ))}
-            </div>
-            <span className="text-sm text-gray-600 font-medium">{product.rating}</span>
-            <span className="text-sm text-gray-400">({product.reviewCount} reviews)</span>
-          </div>
-
-          {/* Price */}
-          <div className="flex items-baseline gap-3 mb-6">
-            <span className="text-3xl font-bold text-gray-900">
-              ₹{(product.discountPrice || product.price).toLocaleString()}
-            </span>
-            {product.discountPrice && (
-              <>
-                <span className="text-lg text-gray-400 line-through">₹{product.price.toLocaleString()}</span>
-                <span className="text-sm bg-rose-100 text-rose-600 font-semibold px-2 py-0.5 rounded-full">{discount}% OFF</span>
-              </>
-            )}
-          </div>
-
-          {/* Colors */}
-          {product.colors && product.colors.length > 0 && (
-            <div className="mb-5">
-              <p className="text-sm font-semibold text-gray-700 mb-2">Color: <span className="font-normal text-gray-500">{selectedColor}</span></p>
-              <div className="flex gap-2 flex-wrap">
-                {product.colors.map((color) => (
-                  <button
-                    key={color}
-                    onClick={() => setSelectedColor(color)}
-                    className={`px-4 py-1.5 rounded-full text-sm border transition-all ${
-                      selectedColor === color
-                        ? 'border-rose-400 bg-rose-50 text-rose-500 font-medium'
-                        : 'border-gray-200 text-gray-600 hover:border-rose-200'
-                    }`}
-                  >
-                    {color}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Sizes */}
-          {product.sizes && product.sizes.length > 0 && (
-            <div className="mb-5">
-              <p className="text-sm font-semibold text-gray-700 mb-2">Size: <span className="font-normal text-gray-500">{selectedSize}</span></p>
-              <div className="flex gap-2 flex-wrap">
-                {product.sizes.map((size) => (
-                  <button
-                    key={size}
-                    onClick={() => setSelectedSize(size)}
-                    className={`w-12 h-10 rounded-xl text-sm font-medium border transition-all ${
-                      selectedSize === size
-                        ? 'border-rose-400 bg-rose-400 text-white'
-                        : 'border-gray-200 text-gray-600 hover:border-rose-300'
-                    }`}
-                  >
-                    {size}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Quantity */}
-          <div className="flex items-center gap-4 mb-6">
-            <p className="text-sm font-semibold text-gray-700">Qty:</p>
-            <div className="flex items-center border border-gray-200 rounded-full overflow-hidden">
-              <button
-                onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                className="px-4 py-2 text-gray-600 hover:bg-rose-50 hover:text-rose-400 transition-colors text-lg"
-              >−</button>
-              <span className="px-4 py-2 font-semibold text-gray-800 min-w-[40px] text-center">{quantity}</span>
-              <button
-                onClick={() => setQuantity(Math.min(liveStock, quantity + 1))}
-                className="px-4 py-2 text-gray-600 hover:bg-rose-50 hover:text-rose-400 transition-colors text-lg"
-              >+</button>
-            </div>
-            <span className={`text-sm font-medium flex items-center gap-1.5 ${liveStock > 0 ? 'text-emerald-500' : 'text-red-500'}`}>
-              {liveStock > 0 ? (
-                <>
-                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  {liveStock} in stock{stockLive && <span className="text-xs text-gray-400 font-normal">· live</span>}
-                </>
-              ) : (
-                <>
-                  <svg className="w-4 h-4 text-red-500" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
-                  </svg>
-                  Out of Stock
-                </>
-              )}
-            </span>
-          </div>
-
-          {/* Out of Stock Banner */}
-          {liveStock === 0 && (
-            <div className="mb-6 p-4 bg-red-50 border-2 border-red-200 rounded-2xl flex items-center gap-3 animate-pulse">
-              <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center shrink-0">
-                <svg className="w-5 h-5 text-red-500" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
-                </svg>
-              </div>
-              <div>
-                <p className="font-bold text-red-700 text-sm">Currently Out of Stock</p>
-                <p className="text-xs text-red-500 mt-0.5">This product is currently unavailable. Please check back later.</p>
-              </div>
-            </div>
-          )}
-
-          {/* CTAs */}
-          <div className="flex flex-col gap-3 mb-8">
-            {/* Buy Now */}
-            <button
-              onClick={handleBuyNow}
-              disabled={liveStock === 0}
-              className="w-full flex items-center justify-center gap-2 py-3.5 bg-gray-900 text-white font-semibold rounded-full hover:bg-gray-800 transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed shadow-md"
-            >
-              <BoltIcon className="w-5 h-5" />
-              Buy Now
-            </button>
-
-            {/* Add to Cart + Wishlist */}
-            <div className="flex gap-3">
-              <button
-                onClick={handleAddToCart}
-                disabled={liveStock === 0}
-                className={`flex-1 flex items-center justify-center gap-2 py-3.5 font-semibold rounded-full transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed shadow-md ${
-                  inCart
-                    ? 'bg-emerald-500 hover:bg-emerald-600 text-white shadow-emerald-200'
-                    : 'bg-rose-400 hover:bg-rose-500 text-white shadow-rose-200'
-                }`}
-              >
-                {inCart ? (
-                  <><CheckIcon className="w-5 h-5" />Added to Cart</>
-                ) : (
-                  <><ShoppingBagIcon className="w-5 h-5" />Add to Cart</>
-                )}
-              </button>
 
               <button
                 type="button"
                 onClick={handleToggleWishlist}
-                className={`p-3.5 rounded-full border-2 transition-all hover:scale-110 active:scale-95 ${
-                  wishlisted
-                    ? 'border-rose-400 bg-rose-50 text-rose-400'
-                    : 'border-gray-200 hover:border-rose-300 hover:bg-rose-50 text-gray-400 hover:text-rose-400'
-                }`}
-                title={wishlisted ? 'Remove from favourites' : 'Save to favourites'}
+                aria-label={wishlisted ? 'Remove from favourites' : 'Save to favourites'}
+                aria-pressed={wishlisted}
+                className="group absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 shadow-md transition-transform active:scale-90"
               >
-                {wishlisted
-                  ? <HeartSolid className="w-5 h-5" />
-                  : <HeartIcon className="w-5 h-5" />
-                }
+                <motion.span key={String(wishlisted)} initial={{ scale: 0.6 }} animate={{ scale: 1 }} transition={{ type: 'spring', duration: 0.35, bounce: 0.3 }}>
+                  <IconHeart filled={wishlisted} className={`h-5 w-5 ${wishlisted ? 'text-rose-500' : 'text-ink/70'}`} />
+                </motion.span>
               </button>
-            </div>
-          </div>
 
-          {/* Description snippet */}
-          {product.description && (
-            <div className="mb-6 p-4 bg-gray-50 rounded-2xl">
-              <p className="text-xs font-black uppercase tracking-[0.12em] text-gray-400 mb-2">About this product</p>
-              <p className="text-sm text-gray-600 leading-relaxed line-clamp-3">{product.description}</p>
-              {product.description.length > 200 && (
-                <button
-                  type="button"
-                  onClick={() => setTab('description')}
-                  className="mt-2 text-xs font-bold text-rose-400 hover:text-rose-500 transition-colors"
-                >
-                  Read more ↓
-                </button>
+              {imgCount > 1 && (
+                <>
+                  <button
+                    type="button"
+                    aria-label="Previous image"
+                    onClick={() => setImgIdx((i) => (i - 1 + imgCount) % imgCount)}
+                    className="absolute left-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 text-ink opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100 focus-visible:opacity-100"
+                  >
+                    <IconArrowLeft className="h-5 w-5" />
+                  </button>
+                  <button
+                    type="button"
+                    aria-label="Next image"
+                    onClick={() => setImgIdx((i) => (i + 1) % imgCount)}
+                    className="absolute right-3 top-1/2 z-10 -translate-y-1/2 rounded-full bg-white/90 p-2 text-ink opacity-0 shadow-md transition-opacity duration-200 group-hover:opacity-100 focus-visible:opacity-100"
+                  >
+                    <IconArrowRight className="h-5 w-5" />
+                  </button>
+                  <div className="pointer-events-none absolute bottom-4 left-0 right-0 flex justify-center gap-1.5">
+                    {product.images.map((_, i) => (
+                      <span key={i} className={`h-1.5 rounded-full bg-white transition-[width,opacity] duration-300 ${i === imgIdx ? 'w-5' : 'w-1.5 opacity-60'}`} />
+                    ))}
+                  </div>
+                </>
               )}
             </div>
-          )}
 
-          {/* USPs */}
-          <div className="grid grid-cols-2 gap-3 p-4 bg-gray-50 rounded-2xl">
-            <div className="flex flex-col items-center text-center gap-1">
-              <TruckIcon className="w-5 h-5 text-rose-400" />
-              <span className="text-xs text-gray-600 font-medium">Free Delivery</span>
-              <span className="text-xs text-gray-400">Over ₹999</span>
-            </div>
-            <div className="flex flex-col items-center text-center gap-1">
-              <ShieldCheckIcon className="w-5 h-5 text-rose-400" />
-              <span className="text-xs text-gray-600 font-medium">Authentic</span>
-              <span className="text-xs text-gray-400">100% genuine</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Tabs */}
-      <div className="mb-12">
-        <div className="flex gap-1 mb-6 border-b border-gray-100">
-          {(['description', 'reviews'] as const).map((t) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => setTab(t)}
-              className={`px-6 py-2.5 text-sm font-medium capitalize transition-colors border-b-2 -mb-px ${
-                tab === t ? 'border-rose-400 text-rose-400' : 'border-transparent text-gray-500 hover:text-gray-700'
-              }`}
-            >
-              {t === 'reviews' ? `Reviews (${product.reviewCount})` : 'Description'}
-            </button>
-          ))}
-        </div>
-
-        {tab === 'description' && (
-          <div className="prose prose-sm max-w-none text-gray-600 leading-relaxed">
-            <p>{product.description}</p>
-            {product.tags && product.tags.length > 0 && (
-              <div className="flex flex-wrap gap-2 mt-4">
-                {product.tags.map((tag) => (
-                  <span key={tag} className="px-3 py-1 bg-rose-50 text-rose-400 text-xs rounded-full font-medium">#{tag}</span>
+            {imgCount > 1 && (
+              <div className="hide-scrollbar flex gap-2 overflow-x-auto pb-1 sm:hidden">
+                {product.images.map((img, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    aria-label={`View image ${i + 1}`}
+                    onClick={() => setImgIdx(i)}
+                    className={`h-16 w-14 shrink-0 overflow-hidden rounded-xl border-2 transition-colors ${imgIdx === i ? 'border-rose-500' : 'border-transparent'}`}
+                  >
+                    <img src={img} alt="" className="h-full w-full object-cover" />
+                  </button>
                 ))}
               </div>
             )}
           </div>
-        )}
+        </motion.div>
 
-        {tab === 'reviews' && (
-          <div>
-            {/* Review form */}
-            <div className="bg-rose-50 rounded-2xl p-6 mb-8">
-              <h3 className="font-bold text-gray-800 mb-4">Write a Review</h3>
-              <form onSubmit={handleSubmitReview} className="space-y-4">
-                <div>
-                  <p className="text-sm text-gray-600 mb-2">Rating</p>
-                  <div className="flex gap-1">
-                    {[1,2,3,4,5].map((s) => (
-                      <button key={s} type="button" onClick={() => setReviewForm({ ...reviewForm, rating: s })}>
-                        <StarIcon className={`w-7 h-7 ${s <= reviewForm.rating ? 'fill-amber-400 text-amber-400' : 'text-gray-300'}`} />
-                      </button>
-                    ))}
-                  </div>
+        {/* Info */}
+        <motion.div
+          initial="hidden"
+          animate="show"
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06, delayChildren: 0.1 } } }}
+        >
+          {[
+            <h1 key="t" className="font-serif text-3xl font-semibold leading-tight text-ink sm:text-4xl">{product.name}</h1>,
+
+            <div key="r" className="mt-3 flex items-center gap-2">
+              <div className="flex gap-0.5" aria-label={`Rated ${product.rating} out of 5`}>
+                {[1, 2, 3, 4, 5].map((s) => (
+                  <IconStar key={s} filled className={`h-4 w-4 ${s <= Math.round(product.rating) ? 'text-amber-400' : 'text-rose-100'}`} />
+                ))}
+              </div>
+              <span className="text-sm font-medium text-ink/80">{product.rating}</span>
+              <span className="text-sm text-ink/50">({product.reviewCount} reviews)</span>
+            </div>,
+
+            <div key="p" className="mt-5 flex flex-wrap items-center gap-3">
+              <span className="text-3xl font-bold text-rose-800">₹{(product.discountPrice || product.price).toLocaleString('en-IN')}</span>
+              {product.discountPrice ? (
+                <>
+                  <span className="text-lg text-ink/40 line-through">₹{product.price.toLocaleString('en-IN')}</span>
+                  <span className="rounded-full bg-rose-500 px-2.5 py-0.5 text-xs font-semibold text-white">-{discount}% OFF</span>
+                </>
+              ) : null}
+            </div>,
+
+            product.description ? (
+              <p key="d" className="mt-4 line-clamp-3 max-w-prose text-[15px] leading-relaxed text-ink/70">{product.description}</p>
+            ) : null,
+
+            product.colors && product.colors.length > 0 ? (
+              <div key="c" className="mt-6">
+                <p className="mb-2 text-sm font-semibold text-ink">Color: <span className="font-normal text-ink/60">{selectedColor}</span></p>
+                <div className="flex flex-wrap gap-2">
+                  {product.colors.map((color) => (
+                    <button
+                      key={color}
+                      type="button"
+                      aria-pressed={selectedColor === color}
+                      onClick={() => setSelectedColor(color)}
+                      className={`rounded-full border px-4 py-1.5 text-sm transition-colors ${selectedColor === color ? 'border-rose-500 bg-rose-50 font-medium text-rose-700' : 'border-rose-100 text-ink/70 hover:border-rose-300'}`}
+                    >
+                      {color}
+                    </button>
+                  ))}
                 </div>
-                <input
-                  type="text"
-                  placeholder="Review title"
-                  value={reviewForm.title}
-                  onChange={(e) => setReviewForm({ ...reviewForm, title: e.target.value })}
-                  className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-rose-300 bg-white"
-                />
-                <textarea
-                  placeholder="Share your experience..."
-                  value={reviewForm.comment}
-                  onChange={(e) => setReviewForm({ ...reviewForm, comment: e.target.value })}
-                  rows={3}
-                  required
-                  className="w-full px-4 py-2.5 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-rose-300 bg-white resize-none"
-                />
+              </div>
+            ) : null,
 
-                {/* Media previews */}
-                {reviewMediaPreviews.length > 0 && (
-                  <div className="flex flex-wrap gap-2">
-                    {reviewMediaPreviews.map((m, i) => (
-                      <div key={i} className="relative group w-20 h-20 rounded-xl overflow-hidden border border-rose-200 bg-gray-100 shrink-0">
-                        {m.type === 'image' ? (
-                          <img src={m.url} alt="" className="w-full h-full object-cover" />
-                        ) : (
-                          <video src={m.url} className="w-full h-full object-cover" muted />
-                        )}
-                        {m.type === 'video' && (
-                          <div className="absolute inset-0 flex items-center justify-center bg-black/30 pointer-events-none">
-                            <span className="text-white text-xs font-bold">▶</span>
-                          </div>
-                        )}
-                        <button
-                          type="button"
-                          onClick={() => removeReviewMedia(i)}
-                          className="absolute top-0.5 right-0.5 w-5 h-5 bg-red-500 text-white rounded-full text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-                        >×</button>
-                      </div>
+            product.sizes && product.sizes.length > 0 ? (
+              <div key="s" className="mt-5">
+                <p className="mb-2 text-sm font-semibold text-ink">Size: <span className="font-normal text-ink/60">{selectedSize}</span></p>
+                <div className="flex flex-wrap gap-2">
+                  {product.sizes.map((size) => (
+                    <button
+                      key={size}
+                      type="button"
+                      aria-pressed={selectedSize === size}
+                      onClick={() => setSelectedSize(size)}
+                      className={`h-10 min-w-11 rounded-lg border px-3 text-sm font-medium transition-colors ${selectedSize === size ? 'border-rose-500 bg-rose-50 text-rose-700' : 'border-rose-100 text-ink/70 hover:border-rose-300'}`}
+                    >
+                      {size}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null,
+
+            <div key="a" className="mt-7 flex gap-3">
+              <div className="flex items-center rounded-full border border-rose-200 bg-white">
+                <button type="button" aria-label="Decrease quantity" onClick={() => setQuantity(Math.max(1, quantity - 1))} className="px-4 py-3 text-lg text-ink/70 hover:text-rose-600">−</button>
+                <motion.span key={quantity} initial={{ opacity: 0.4, y: -4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.15 }} className="min-w-8 text-center font-semibold text-ink" aria-live="polite">
+                  {quantity}
+                </motion.span>
+                <button type="button" aria-label="Increase quantity" onClick={() => setQuantity(Math.min(liveStock, quantity + 1))} className="px-4 py-3 text-lg text-ink/70 hover:text-rose-600">+</button>
+              </div>
+              <button
+                type="button"
+                onClick={handleAddToCart}
+                disabled={liveStock === 0}
+                className={`group flex flex-1 items-center justify-center gap-2 rounded-full py-3.5 text-sm font-semibold text-white shadow-md transition-[background-color,transform] duration-150 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50 ${inCart ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-rose-500 shadow-rose-500/25 hover:bg-rose-600'}`}
+              >
+                {inCart ? <><IconCheck className="h-5 w-5" /> Added to cart</> : <><IconBag className="h-5 w-5" /> Add to Cart</>}
+              </button>
+            </div>,
+
+            <button
+              key="b"
+              type="button"
+              onClick={handleBuyNow}
+              disabled={liveStock === 0}
+              className="group mt-3 flex w-full items-center justify-center gap-2 rounded-full border border-ink/20 py-3.5 text-sm font-semibold text-ink transition-[border-color,color,transform] duration-150 hover:border-rose-400 hover:text-rose-600 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+            >
+              <IconBagFast className="h-5 w-5" /> Buy Now
+            </button>,
+
+            <div key="w" className="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <button type="button" onClick={handleToggleWishlist} className="group inline-flex items-center gap-1.5 text-sm font-medium text-rose-600 hover:text-rose-700">
+                <IconHeart filled={wishlisted} className="h-4 w-4" />
+                {wishlisted ? 'Saved to wishlist' : 'Add to Wishlist'}
+              </button>
+              <span className={`flex items-center gap-1.5 text-sm font-medium ${liveStock > 0 ? 'text-emerald-700' : 'text-red-600'}`}>
+                <span className={`inline-block h-1.5 w-1.5 rounded-full ${liveStock > 0 ? 'bg-emerald-500 animate-pulse' : 'bg-red-500'}`} />
+                {liveStock > 0 ? <>{liveStock} in stock{stockLive && <span className="text-xs font-normal text-ink/40"> · live</span>}</> : 'Out of stock'}
+              </span>
+            </div>,
+
+            liveStock === 0 ? (
+              <div key="o" className="mt-5 rounded-2xl border border-red-200 bg-red-50 p-4">
+                <p className="text-sm font-semibold text-red-700">Currently out of stock</p>
+                <p className="mt-0.5 text-xs text-red-600">This product is unavailable right now. Check back soon.</p>
+              </div>
+            ) : null,
+
+            <div key="acc" className="mt-6 border-t border-rose-100">
+              <Accordion title="Product Details" defaultOpen>
+                <p className="whitespace-pre-line text-sm leading-relaxed text-ink/70">{product.description || 'Details coming soon.'}</p>
+                {product.tags && product.tags.length > 0 && (
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    {product.tags.map((tag) => (
+                      <span key={tag} className="rounded-full bg-rose-50 px-3 py-1 text-xs font-medium text-rose-700">#{tag}</span>
                     ))}
                   </div>
                 )}
-
-                {/* Media pick button + hidden input */}
-                <input
-                  ref={reviewMediaInputRef}
-                  type="file"
-                  accept="image/*,video/*"
-                  multiple
-                  className="hidden"
-                  title="Add photos or videos"
-                  aria-label="Add photos or videos to review"
-                  onChange={handleReviewMediaPick}
-                />
-
-                <div className="flex flex-wrap items-center gap-3">
-                  {reviewMediaFiles.length < 5 && (
-                    <button
-                      type="button"
-                      onClick={() => reviewMediaInputRef.current?.click()}
-                      disabled={!user}
-                      className="flex items-center gap-2 px-4 py-2 text-sm font-semibold border-2 border-dashed border-rose-300 text-rose-500 rounded-xl hover:bg-rose-100 transition-colors disabled:opacity-40"
-                    >
-                      <span className="text-lg leading-none">📎</span>
-                      {reviewMediaFiles.length === 0 ? 'Add Photos/Videos' : `Add more (${reviewMediaFiles.length}/5)`}
-                    </button>
-                  )}
-                  <button
-                    type="submit"
-                    disabled={submittingReview || uploadingMedia || !user}
-                    className="px-6 py-2.5 bg-rose-400 text-white text-sm font-semibold rounded-full hover:bg-rose-500 transition-colors disabled:opacity-50 flex items-center gap-2"
-                  >
-                    {(submittingReview || uploadingMedia) && (
-                      <svg className="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none">
-                        <circle className="opacity-30" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" />
-                        <path className="opacity-80" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                      </svg>
-                    )}
-                    {uploadingMedia ? 'Uploading…' : submittingReview ? 'Submitting…' : user ? 'Submit Review' : 'Login to Review'}
-                  </button>
-                </div>
-              </form>
-            </div>
-
-            {/* Reviews list */}
-            <div className="space-y-4">
-              {reviews.length === 0 ? (
-                <p className="text-gray-400 text-sm text-center py-8">No reviews yet. Be the first!</p>
-              ) : reviews.map((r) => (
-                <div key={r._id} className="bg-white border border-gray-100 rounded-2xl p-5">
-                  <div className="flex items-start justify-between mb-3">
-                    <div className="flex items-center gap-3">
-                      {r.userAvatar ? (
-                        <img src={r.userAvatar} alt={r.userName} className="w-9 h-9 rounded-full object-cover" />
-                      ) : (
-                        <div className="w-9 h-9 bg-rose-200 rounded-full flex items-center justify-center text-rose-600 font-bold text-sm">
-                          {r.userName.charAt(0).toUpperCase()}
-                        </div>
-                      )}
-                      <div>
-                        <p className="text-sm font-semibold text-gray-800">{r.userName}</p>
-                        <p className="text-xs text-gray-400">{new Date(r.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
-                      </div>
-                    </div>
-                    {r.isVerifiedPurchase && (
-                      <span className="text-xs text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full font-medium">✓ Verified</span>
-                    )}
-                  </div>
-                  <div className="flex gap-0.5 mb-2">
-                    {[1,2,3,4,5].map(s => (
-                      <StarSolid key={s} className={`w-3.5 h-3.5 ${s <= r.rating ? 'text-amber-400' : 'text-gray-200'}`} />
+              </Accordion>
+              <Accordion title="Shipping & Returns">
+                <ul className="space-y-2 text-sm leading-relaxed text-ink/70">
+                  <li>Free shipping on orders above ₹999.</li>
+                  <li>We don&apos;t accept returns or exchanges. If an item arrives damaged, send us an unboxing video on WhatsApp or email and we&apos;ll sort it out.</li>
+                </ul>
+                <Link href="/shipping" className="mt-3 inline-block text-sm font-semibold text-rose-600 underline-offset-4 hover:underline">Read the full shipping policy</Link>
+              </Accordion>
+              <Accordion title={`Customer Reviews (${product.reviewCount})`}>
+                <form onSubmit={handleSubmitReview} className="mb-6 space-y-3 rounded-2xl bg-rose-50 p-4">
+                  <p className="text-sm font-semibold text-ink">Write a review</p>
+                  <div className="flex gap-1" role="radiogroup" aria-label="Your rating">
+                    {[1, 2, 3, 4, 5].map((s) => (
+                      <button key={s} type="button" role="radio" aria-checked={reviewForm.rating === s} aria-label={`${s} star${s > 1 ? 's' : ''}`} onClick={() => setReviewForm({ ...reviewForm, rating: s })}>
+                        <IconStar filled={s <= reviewForm.rating} className={`h-6 w-6 transition-[color,transform] duration-150 hover:scale-110 ${s <= reviewForm.rating ? 'text-amber-400' : 'text-ink/25'}`} />
+                      </button>
                     ))}
                   </div>
-                  {r.title && <p className="text-sm font-semibold text-gray-800 mb-1">{r.title}</p>}
-                  <p className="text-sm text-gray-600 leading-relaxed">{r.comment}</p>
-
-                  {/* Review images */}
-                  {r.images && r.images.length > 0 && (
-                    <div className="flex flex-wrap gap-2 mt-3">
-                      {r.images.map((img, i) => (
-                        <a key={i} href={img} target="_blank" rel="noopener noreferrer">
-                          <img src={img} alt={`Review photo ${i + 1}`} className="w-20 h-20 object-cover rounded-xl border border-gray-100 hover:opacity-90 transition-opacity" />
-                        </a>
+                  <input
+                    type="text"
+                    placeholder="Review title"
+                    aria-label="Review title"
+                    value={reviewForm.title}
+                    onChange={(e) => setReviewForm({ ...reviewForm, title: e.target.value })}
+                    className="w-full rounded-xl border border-rose-200 bg-white px-4 py-2.5 text-sm focus:border-rose-400 focus:outline-none"
+                  />
+                  <textarea
+                    placeholder="Share your experience..."
+                    aria-label="Your review"
+                    value={reviewForm.comment}
+                    onChange={(e) => setReviewForm({ ...reviewForm, comment: e.target.value })}
+                    rows={3}
+                    required
+                    className="w-full resize-none rounded-xl border border-rose-200 bg-white px-4 py-2.5 text-sm focus:border-rose-400 focus:outline-none"
+                  />
+                  {reviewMediaPreviews.length > 0 && (
+                    <div className="flex flex-wrap gap-2">
+                      {reviewMediaPreviews.map((m, i) => (
+                        <div key={i} className="group relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-rose-200 bg-white">
+                          {m.type === 'image' ? <img src={m.url} alt="" className="h-full w-full object-cover" /> : <video src={m.url} className="h-full w-full object-cover" muted />}
+                          <button
+                            type="button"
+                            aria-label="Remove attachment"
+                            onClick={() => removeReviewMedia(i)}
+                            className="absolute right-0.5 top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-xs text-white"
+                          >×</button>
+                        </div>
                       ))}
                     </div>
                   )}
+                  <input
+                    ref={reviewMediaInputRef}
+                    type="file"
+                    accept="image/*,video/*"
+                    multiple
+                    className="hidden"
+                    aria-label="Add photos or videos to review"
+                    onChange={handleReviewMediaPick}
+                  />
+                  <div className="flex flex-wrap items-center gap-3">
+                    {reviewMediaFiles.length < 5 && (
+                      <button
+                        type="button"
+                        onClick={() => reviewMediaInputRef.current?.click()}
+                        disabled={!user}
+                        className="rounded-xl border border-dashed border-rose-300 px-4 py-2 text-sm font-medium text-rose-700 hover:bg-white disabled:opacity-40"
+                      >
+                        {reviewMediaFiles.length === 0 ? 'Add photos/videos' : `Add more (${reviewMediaFiles.length}/5)`}
+                      </button>
+                    )}
+                    <button
+                      type="submit"
+                      disabled={submittingReview || uploadingMedia || !user}
+                      className="rounded-full bg-rose-500 px-6 py-2.5 text-sm font-semibold text-white hover:bg-rose-600 disabled:opacity-50"
+                    >
+                      {uploadingMedia ? 'Uploading…' : submittingReview ? 'Submitting…' : user ? 'Submit review' : 'Sign in to review'}
+                    </button>
+                  </div>
+                </form>
 
-                  {/* Review videos */}
-                  {r.videos && r.videos.length > 0 && (
-                    <div className="flex flex-wrap gap-2 mt-3">
-                      {r.videos.map((vid, i) => (
-                        <video
-                          key={i}
-                          src={vid}
-                          controls
-                          className="w-48 max-w-full rounded-xl border border-gray-100"
-                          style={{ maxHeight: '180px' }}
-                        />
-                      ))}
+                <div className="space-y-4">
+                  {reviews.length === 0 ? (
+                    <p className="py-4 text-center text-sm text-ink/50">No reviews yet. Be the first to share yours.</p>
+                  ) : reviews.map((r) => (
+                    <div key={r._id} className="rounded-2xl border border-rose-100 bg-white p-4">
+                      <div className="mb-2 flex items-start justify-between gap-2">
+                        <div className="flex items-center gap-3">
+                          {r.userAvatar ? (
+                            <img src={r.userAvatar} alt="" className="h-9 w-9 rounded-full object-cover" />
+                          ) : (
+                            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-rose-100 text-sm font-bold text-rose-700">{r.userName.charAt(0).toUpperCase()}</div>
+                          )}
+                          <div>
+                            <p className="text-sm font-semibold text-ink">{r.userName}</p>
+                            <p className="text-xs text-ink/45">{new Date(r.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
+                          </div>
+                        </div>
+                        {r.isVerifiedPurchase && <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">Verified</span>}
+                      </div>
+                      <div className="mb-1.5 flex gap-0.5">
+                        {[1, 2, 3, 4, 5].map((s) => <IconStar key={s} filled className={`h-3.5 w-3.5 ${s <= r.rating ? 'text-amber-400' : 'text-rose-100'}`} />)}
+                      </div>
+                      {r.title && <p className="mb-1 text-sm font-semibold text-ink">{r.title}</p>}
+                      <p className="text-sm leading-relaxed text-ink/70">{r.comment}</p>
+                      {r.images && r.images.length > 0 && (
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {r.images.map((img, i) => (
+                            <a key={i} href={img} target="_blank" rel="noopener noreferrer">
+                              <img src={img} alt={`Review photo ${i + 1}`} className="h-16 w-16 rounded-xl border border-rose-100 object-cover" />
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                      {r.videos && r.videos.length > 0 && (
+                        <div className="mt-3 flex flex-wrap gap-2">
+                          {r.videos.map((vid, i) => (
+                            <video key={i} src={vid} controls className="max-h-[180px] w-48 max-w-full rounded-xl border border-rose-100" />
+                          ))}
+                        </div>
+                      )}
                     </div>
-                  )}
+                  ))}
                 </div>
-              ))}
-            </div>
-          </div>
-        )}
+              </Accordion>
+            </div>,
+          ].map((node, i) => node && (
+            <motion.div key={i} variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: EASE_SMOOTH } } }}>
+              {node}
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
 
-      {/* Related products */}
+      {/* Trust strip */}
+      <ul className="mb-14 grid grid-cols-3 divide-x divide-rose-200/70 rounded-2xl border border-rose-100 bg-white py-4">
+        {[
+          { icon: IconParcel, title: 'Free Shipping', sub: 'On orders above ₹999' },
+          { icon: IconPetalLock, title: 'Secure Payments', sub: 'Razorpay protected' },
+          { icon: IconHeartChat, title: 'Easy Support', sub: "We're here to help" },
+        ].map(({ icon: Icon, title, sub }) => (
+          <li key={title} className="group flex cursor-default flex-col items-center justify-center gap-1.5 px-2 text-center sm:flex-row sm:gap-3 sm:text-left">
+            <Icon draw className="h-7 w-7 shrink-0 text-rose-500" />
+            <span className="leading-tight">
+              <span className="block text-[13px] font-semibold text-ink">{title}</span>
+              <span className="hidden text-[11px] text-ink/60 sm:block">{sub}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+
       {related.length > 0 && (
-        <div>
-          <h2 className="text-2xl font-bold text-gray-900 font-serif mb-6">You May Also Like</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <section aria-label="You may also like">
+          <SectionTitle>You May Also Like</SectionTitle>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
             {related.map((p) => <ProductCard key={p._id} product={p} />)}
           </div>
-        </div>
+        </section>
       )}
     </div>
   );
